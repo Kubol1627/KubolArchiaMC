@@ -16,13 +16,13 @@
     <style>
         :root {
             --bg-main: #20252c;
-            --bg-dark: #161a20;
+            --bg-dark: #181c22;
             --bg-panel: #1b2027;
             --border-dark: #0d1014;
             --border-light: #353e4b;
-            --accent-purple: #a855f7;
+            --accent-purple: #9b59b6;
             --accent-purple-dark: #7e22ce;
-            --accent-cyan: #22d3ee;
+            --accent-cyan: #00e5ff;
             --accent-cyan-dark: #0891b2;
             --accent-green: #4ade80;
             --accent-green-dark: #16a34a;
@@ -37,7 +37,9 @@
         body {
             background-color: var(--bg-main);
             color: var(--text-main);
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'Jersey 10', monospace;
+            font-size: 1.15rem;
+            letter-spacing: 0.02em;
             overflow-x: hidden;
             /* Subtelna pikselowa kratka w tle */
             background-image:
@@ -288,9 +290,9 @@
 
                 <!-- Linki nawigacji (Desktop) -->
                 <nav class="hidden md:flex items-center gap-6 font-pixel text-[10px] text-slate-300">
-                    <a href="#start" onclick="playClick()" class="hover:text-[#22d3ee] transition-colors">START</a>
-                    <a href="#info" onclick="playClick()" class="hover:text-[#22d3ee] transition-colors">INFO</a>
-                    <a href="#regulamin" onclick="playClick()" class="hover:text-[#22d3ee] transition-colors">REGULAMIN</a>
+                    <a href="#start" onclick="playClick()" class="hover:text-[#00e5ff] transition-colors">START</a>
+                    <a href="#info" onclick="playClick()" class="hover:text-[#00e5ff] transition-colors">INFORMACJE</a>
+                    <a href="#regulamin" onclick="playClick()" class="hover:text-[#00e5ff] transition-colors">REGULAMIN</a>
                 </nav>
 
                 <!-- Przyciski po prawej: SFX + Discord + Menu mobilne -->
@@ -317,8 +319,7 @@
                     </button>
 
                     <!-- Przycisk Discord (Desktop) -->
-                    <!-- ZMIANA LINKU DISCORD: podmień #discord-link na swój link zaproszenia -->
-                    <a href="https://bit.ly/KubolarchiaDiscord" onclick="handleDiscordClick(event)" class="hidden sm:inline-flex pixel-btn btn-discord px-3 py-2 text-[10px]">
+                    <a href="https://bit.ly/KubolarchiaDiscord" target="_blank" rel="noopener noreferrer" onclick="playClick()" class="hidden sm:inline-flex pixel-btn btn-discord px-3 py-2 text-[10px]">
                         <span>DISCORD</span>
                     </a>
 
@@ -336,10 +337,10 @@
 
         <!-- Rozwijane menu mobilne -->
         <div id="mobile-menu" class="hidden md:hidden bg-[#1b2027] border-t-4 border-[#0d1014] px-4 py-4 space-y-3">
-            <a href="#start" onclick="closeMobileMenu(); playClick();" class="block font-pixel text-xs text-slate-200 hover:text-[#22d3ee] py-2">START</a>
-            <a href="#info" onclick="closeMobileMenu(); playClick();" class="block font-pixel text-xs text-slate-200 hover:text-[#22d3ee] py-2">INFO</a>
-            <a href="#regulamin" onclick="closeMobileMenu(); playClick();" class="block font-pixel text-xs text-slate-200 hover:text-[#22d3ee] py-2">REGULAMIN</a>
-            <a href="https://bit.ly/KubolarchiaDiscord" onclick="closeMobileMenu(); handleDiscordClick(event);" class="pixel-btn btn-discord w-full py-3 text-xs">
+            <a href="#start" onclick="closeMobileMenu(); playClick();" class="block font-pixel text-xs text-slate-200 hover:text-[#00e5ff] py-2">START</a>
+            <a href="#info" onclick="closeMobileMenu(); playClick();" class="block font-pixel text-xs text-slate-200 hover:text-[#00e5ff] py-2">INFORMACJE</a>
+            <a href="#regulamin" onclick="closeMobileMenu(); playClick();" class="block font-pixel text-xs text-slate-200 hover:text-[#00e5ff] py-2">REGULAMIN</a>
+            <a href="https://bit.ly/KubolarchiaDiscord" target="_blank" rel="noopener noreferrer" onclick="closeMobileMenu(); playClick();" class="pixel-btn btn-discord w-full py-3 text-xs">
                 DOŁĄCZ NA DISCORDA
             </a>
         </div>
@@ -391,12 +392,12 @@
 
                 <!-- Tytuł KUBOLARCHIA -->
                 <h1 class="font-pixel text-2xl sm:text-4xl md:text-5xl text-white tracking-wider pixel-text-shadow mb-4">
-                    <span class="text-[#a855f7]">KUBOL</span><span class="text-[#22d3ee]">ARCHIA</span>
+                    <span class="text-[#9b59b6]">KUBOL</span><span class="text-[#00e5ff]">ARCHIA</span>
                 </h1>
 
-                <!-- Naturalny opis bez korpo-lania wody -->
-                <p class="max-w-2xl mx-auto text-sm sm:text-base text-slate-300 leading-relaxed mb-10">
-                    Serwer Minecraft zrobiony z nudów, który wymknął się spod kontroli. Normalny survival na Paperze, czat spięty z Discordem i zero bezsensownych podatków.
+                <!-- Podtytuł -->
+                <p class="max-w-2xl mx-auto text-xl sm:text-2xl text-slate-300 leading-relaxed mb-10">
+                    Serwer Minecraft Paper + Społeczność Discord
                 </p>
 
                 <!-- Interaktywny panel IP w stylu okna ekwipunku/serwera Minecraft -->
@@ -408,7 +409,7 @@
                             <span class="font-pixel text-[10px] text-[#4ade80]">SERWER MINECRAFT</span>
                         </div>
                         <div class="font-mono-read text-xs text-slate-400">
-                            Silnik: <span class="text-white font-bold">Paper</span> • <span class="text-[#22d3ee] font-bold">DiscordSRV</span>
+                            Port: <span class="text-[#00e5ff] font-bold">54321</span> • Silnik: <span class="text-white font-bold">Paper</span>
                         </div>
                     </div>
 
@@ -416,16 +417,16 @@
                     <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
                         <div class="space-y-2">
                             <div>
-                                <div class="text-[11px] uppercase text-slate-400 font-bold">Adres serwera (IP)</div>
-                                <div class="text-base sm:text-xl font-bold text-white break-all select-all">
+                                <div class="text-xs uppercase text-slate-400 font-mono-read font-bold">Adres serwera (IP)</div>
+                                <div class="font-mono-read text-base sm:text-xl font-bold text-white break-all select-all">
                                     KubolArchia.aternos.me
                                 </div>
                             </div>
 
                             <!-- Klikalny badge Portu -->
-                            <div class="flex items-center gap-2">
+                            <div class="flex items-center gap-2 font-mono-read">
                                 <span class="text-xs text-slate-400">Port:</span>
-                                <button onclick="copyText('54321', 'Skopiowano port 54321!')" class="px-2.5 py-1 bg-[#252c36] hover:bg-[#313a47] border-2 border-[#0d1014] text-[#22d3ee] text-xs font-bold cursor-pointer active:translate-y-0.5 transition-transform" title="Kliknij, aby skopiować port">
+                                <button onclick="copyText('54321', 'Skopiowano port 54321!')" class="px-2.5 py-1 bg-[#252c36] hover:bg-[#313a47] border-2 border-[#0d1014] text-[#00e5ff] text-xs font-bold cursor-pointer active:translate-y-0.5 transition-transform" title="Kliknij, aby skopiować port">
                                     54321 [KOPIUJ]
                                 </button>
                             </div>
@@ -445,14 +446,13 @@
 
                 <!-- Główny przycisk DISCORD -->
                 <div class="flex flex-wrap items-center justify-center gap-4">
-                    <!-- ZMIANA LINKU DISCORD: podmień #discord-link na swój link zaproszenia -->
-                    <a href="#discord-link" onclick="handleDiscordClick(event)" class="pixel-btn btn-discord px-6 py-4 text-xs sm:text-sm">
+                    <a href="https://bit.ly/KubolarchiaDiscord" target="_blank" rel="noopener noreferrer" onclick="playClick()" class="pixel-btn btn-discord px-6 py-4 text-xs sm:text-sm">
                         <svg class="w-5 h-5" viewBox="0 0 16 16" shape-rendering="crispEdges" fill="currentColor">
                             <rect x="2" y="3" width="12" height="9"/>
                             <rect x="4" y="12" width="3" height="2"/>
                             <rect x="9" y="12" width="3" height="2"/>
-                            <rect x="4" y="6" width="2" height="2" fill="#161a20"/>
-                            <rect x="10" y="6" width="2" height="2" fill="#161a20"/>
+                            <rect x="4" y="6" width="2" height="2" fill="#181c22"/>
+                            <rect x="10" y="6" width="2" height="2" fill="#181c22"/>
                         </svg>
                         <span>DOŁĄCZ NA DISCORDA</span>
                     </a>
@@ -464,28 +464,28 @@
             </div>
         </section>
 
-        <!-- 3. SEKCJA INFO: CO TU MAMY? -->
-        <section id="info" class="py-14 px-4 sm:px-6 border-t-4 border-[#0d1014] bg-[#1a1f26]">
+        <!-- 3. SEKCJA INFO: INFORMACJE O SERWERZE -->
+        <section id="info" class="py-14 px-4 sm:px-6 border-t-4 border-[#0d1014] bg-[#181c22]">
             <div class="max-w-5xl mx-auto">
                 <div class="text-center mb-10">
                     <h2 class="font-pixel text-lg sm:text-2xl text-white pixel-text-shadow-sm mb-2">
-                        CO TU <span class="text-[#22d3ee]">MAMY?</span>
+                        CO TU <span class="text-[#00e5ff]">MAMY?</span>
                     </h2>
-                    <p class="font-jersey text-xl sm:text-2xl text-slate-400 tracking-wide">
+                    <p class="text-xl sm:text-2xl text-slate-400">
                         Krótko i na temat, bez ściemy.
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                     <!-- Kafelek 1: Silnik Paper (Kilof) -->
                     <div class="pixel-card p-5 flex items-start gap-4">
-                        <div class="w-12 h-12 bg-[#161a20] border-2 border-[#0d1014] flex items-center justify-center shrink-0">
+                        <div class="w-12 h-12 bg-[#181c22] border-2 border-[#0d1014] flex items-center justify-center shrink-0">
                             <!-- Pikselowy kilof SVG -->
                             <svg class="w-8 h-8" viewBox="0 0 16 16" shape-rendering="crispEdges">
-                                <rect x="4" y="2" width="8" height="2" fill="#22d3ee"/>
-                                <rect x="10" y="4" width="3" height="2" fill="#22d3ee"/>
-                                <rect x="12" y="6" width="2" height="4" fill="#22d3ee"/>
-                                <rect x="8" y="4" width="2" height="2" fill="#a855f7"/>
+                                <rect x="4" y="2" width="8" height="2" fill="#00e5ff"/>
+                                <rect x="10" y="4" width="3" height="2" fill="#00e5ff"/>
+                                <rect x="12" y="6" width="2" height="4" fill="#00e5ff"/>
+                                <rect x="8" y="4" width="2" height="2" fill="#9b59b6"/>
                                 <rect x="6" y="6" width="2" height="2" fill="#b45309"/>
                                 <rect x="4" y="8" width="2" height="2" fill="#b45309"/>
                                 <rect x="2" y="10" width="2" height="2" fill="#b45309"/>
@@ -494,73 +494,51 @@
                         </div>
                         <div>
                             <h3 class="font-pixel text-xs text-white mb-2">SILNIK PAPER</h3>
-                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                                Płynna gra bez zbędnych lagów i głupich ograniczeń. Wchodzisz i grasz normalny survival.
+                            <p class="text-lg text-slate-300 leading-snug">
+                                IP: <span class="text-[#00e5ff]">KubolArchia.aternos.me</span>, Port: <span class="text-white">54321</span>. Płynny survival bez zbędnych lagów.
                             </p>
                         </div>
                     </div>
 
-                    <!-- Kafelek 2: Czat DiscordSRV (Tarcza / Czat) -->
+                    <!-- Kafelek 2: Połączenie DiscordSRV (Czat) -->
                     <div class="pixel-card p-5 flex items-start gap-4">
-                        <div class="w-12 h-12 bg-[#161a20] border-2 border-[#0d1014] flex items-center justify-center shrink-0">
+                        <div class="w-12 h-12 bg-[#181c22] border-2 border-[#0d1014] flex items-center justify-center shrink-0">
                             <!-- Pikselowa chmurka czatu SVG -->
                             <svg class="w-8 h-8" viewBox="0 0 16 16" shape-rendering="crispEdges">
-                                <rect x="2" y="2" width="12" height="9" fill="#a855f7"/>
-                                <rect x="3" y="3" width="10" height="7" fill="#161a20"/>
-                                <rect x="4" y="11" width="3" height="2" fill="#a855f7"/>
-                                <rect x="3" y="13" width="2" height="1" fill="#a855f7"/>
-                                <rect x="5" y="5" width="2" height="2" fill="#22d3ee"/>
-                                <rect x="9" y="5" width="2" height="2" fill="#22d3ee"/>
+                                <rect x="2" y="2" width="12" height="9" fill="#9b59b6"/>
+                                <rect x="3" y="3" width="10" height="7" fill="#181c22"/>
+                                <rect x="4" y="11" width="3" height="2" fill="#9b59b6"/>
+                                <rect x="3" y="13" width="2" height="1" fill="#9b59b6"/>
+                                <rect x="5" y="5" width="2" height="2" fill="#00e5ff"/>
+                                <rect x="9" y="5" width="2" height="2" fill="#00e5ff"/>
                             </svg>
                         </div>
                         <div>
-                            <h3 class="font-pixel text-xs text-white mb-2">CZAT DISCORDSRV</h3>
-                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                                Piszesz na Discordzie, widać w Minecrafcie (i na odwrót). Pełny kontakt nawet jak nie ma Cię w grze.
+                            <h3 class="font-pixel text-xs text-white mb-2">POŁĄCZENIE DISCORDSRV</h3>
+                            <p class="text-lg text-slate-300 leading-snug">
+                                Czat z gry na żywo na Discordzie (i odwrotnie). Pełny kontakt ze znajomymi w każdej chwili.
                             </p>
                         </div>
                     </div>
 
-                    <!-- Kafelek 3: Zero podatków (Moneta / Korona) -->
+                    <!-- Kafelek 3: Zero podatków & Fair Play (Tarcza / Korona) -->
                     <div class="pixel-card p-5 flex items-start gap-4">
-                        <div class="w-12 h-12 bg-[#161a20] border-2 border-[#0d1014] flex items-center justify-center shrink-0">
-                            <!-- Pikselowa korona SVG -->
+                        <div class="w-12 h-12 bg-[#181c22] border-2 border-[#0d1014] flex items-center justify-center shrink-0">
+                            <!-- Pikselowa tarcza SVG -->
                             <svg class="w-8 h-8" viewBox="0 0 16 16" shape-rendering="crispEdges">
-                                <rect x="2" y="10" width="12" height="3" fill="#facc15"/>
-                                <rect x="2" y="5" width="2" height="5" fill="#facc15"/>
-                                <rect x="7" y="4" width="2" height="6" fill="#facc15"/>
-                                <rect x="12" y="5" width="2" height="5" fill="#facc15"/>
-                                <rect x="4" y="7" width="3" height="3" fill="#eab308"/>
-                                <rect x="9" y="7" width="3" height="3" fill="#eab308"/>
-                                <rect x="7" y="10" width="2" height="2" fill="#22d3ee"/>
+                                <rect x="3" y="2" width="10" height="2" fill="#facc15"/>
+                                <rect x="2" y="4" width="12" height="5" fill="#9b59b6"/>
+                                <rect x="3" y="9" width="10" height="2" fill="#9b59b6"/>
+                                <rect x="5" y="11" width="6" height="2" fill="#9b59b6"/>
+                                <rect x="7" y="13" width="2" height="2" fill="#facc15"/>
+                                <rect x="7" y="5" width="2" height="5" fill="#00e5ff"/>
+                                <rect x="5" y="6" width="6" height="2" fill="#00e5ff"/>
                             </svg>
                         </div>
                         <div>
-                            <h3 class="font-pixel text-xs text-white mb-2">ZERO PODATKÓW</h3>
-                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                                Ekonomia dla graczy, nie dla urzędu skarbowego. Uczciwe wymiany i handel między ludźmi.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Kafelek 4: Luźna ekipa (Serce) -->
-                    <div class="pixel-card p-5 flex items-start gap-4">
-                        <div class="w-12 h-12 bg-[#161a20] border-2 border-[#0d1014] flex items-center justify-center shrink-0">
-                            <!-- Pikselowe serce SVG -->
-                            <svg class="w-8 h-8" viewBox="0 0 16 16" shape-rendering="crispEdges">
-                                <rect x="3" y="3" width="4" height="2" fill="#ef4444"/>
-                                <rect x="9" y="3" width="4" height="2" fill="#ef4444"/>
-                                <rect x="2" y="5" width="12" height="3" fill="#ef4444"/>
-                                <rect x="3" y="8" width="10" height="2" fill="#ef4444"/>
-                                <rect x="5" y="10" width="6" height="2" fill="#ef4444"/>
-                                <rect x="7" y="12" width="2" height="2" fill="#ef4444"/>
-                                <rect x="4" y="5" width="2" height="2" fill="#fca5a5"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <h3 class="font-pixel text-xs text-white mb-2">LUŹNA EKIPA</h3>
-                            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                                Własne serwerowe emotki, normalna administracja i zero kija w tyłku. Po prostu dobra zabawa.
+                            <h3 class="font-pixel text-xs text-white mb-2">ZERO PODATKÓW &amp; FAIR PLAY</h3>
+                            <p class="text-lg text-slate-300 leading-snug">
+                                Czysta rozgrywka bez pay-to-win. Uczciwe wymiany, własne emotki i normalna ekipa.
                             </p>
                         </div>
                     </div>
@@ -573,129 +551,40 @@
             <div class="max-w-5xl mx-auto">
                 <div class="text-center mb-8">
                     <h2 class="font-pixel text-lg sm:text-2xl text-white pixel-text-shadow-sm mb-2">
-                        REGULAMIN <span class="text-[#a855f7]">SERWERA</span>
+                        REGULAMIN <span class="text-[#9b59b6]">SERWERA</span>
                     </h2>
-                    <p class="font-jersey text-xl sm:text-2xl text-slate-400">
+                    <p class="text-xl sm:text-2xl text-slate-400">
                         Wybierz zakładkę, żeby zobaczyć zasady.
                     </p>
                 </div>
 
-                <!-- Pikselowe przyciski zakładek -->
+                <!-- Pikselowe przyciski zakładek (Tab 1: Minecraft, Tab 2: Discord) -->
                 <div class="flex flex-wrap justify-center gap-3 mb-8">
-                    <button id="btn-tab-discord" onclick="switchRulesTab('discord')" class="pixel-btn tab-active px-5 py-3 text-xs">
-                        DISCORD
+                    <button id="btn-tab-minecraft" onclick="switchRulesTab('minecraft')" class="pixel-btn tab-active px-5 py-3 text-xs">
+                        REGULAMIN MINECRAFT
                     </button>
-                    <button id="btn-tab-minecraft" onclick="switchRulesTab('minecraft')" class="pixel-btn tab-inactive px-5 py-3 text-xs">
-                        MINECRAFT
+                    <button id="btn-tab-discord" onclick="switchRulesTab('discord')" class="pixel-btn tab-inactive px-5 py-3 text-xs">
+                        REGULAMIN DISCORD
                     </button>
                 </div>
 
-                <!-- ZAKŁADKA 1: REGULAMIN DISCORD (8 sekcji, bez znaku §) -->
-                <div id="panel-discord" class="pixel-box p-5 sm:p-8">
-                    <div class="flex items-center gap-3 pb-4 mb-6 border-b-2 border-[#2d3542]">
-                        <svg class="w-6 h-6 shrink-0" viewBox="0 0 16 16" shape-rendering="crispEdges" fill="#a855f7">
-                            <rect x="3" y="2" width="10" height="12"/>
-                            <rect x="5" y="4" width="6" height="2" fill="#161a20"/>
-                            <rect x="5" y="8" width="6" height="2" fill="#161a20"/>
-                        </svg>
-                        <h3 class="font-pixel text-xs sm:text-sm text-[#22d3ee]">REGULAMIN DISCORD KUBOLARCHIA</h3>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm text-slate-300 leading-relaxed">
-                        <div>
-                            <h4 class="font-pixel text-[11px] text-[#a855f7] mb-2">1. Postanowienia ogólne</h4>
-                            <ul class="space-y-1.5 list-disc list-inside">
-                                <li>Dołączając na serwer, akceptujesz ten regulamin oraz zasady Discord ToS (13+).</li>
-                                <li>Nieznajomość zasad nie zwalnia z ich przestrzegania.</li>
-                                <li>Administracja może aktualizować regulamin i rozstrzygać sporne sytuacje zdrowym rozsądkiem.</li>
-                                <li>Zakaz celowego szukania luk i naginania zasad.</li>
-                            </ul>
-                        </div>
-
-                        <div>
-                            <h4 class="font-pixel text-[11px] text-[#a855f7] mb-2">2. Kultura osobista</h4>
-                            <ul class="space-y-1.5 list-disc list-inside">
-                                <li>Szanuj innych graczy oraz administrację — zakaz wyzwisk, nękania i gróźb.</li>
-                                <li>Zero mowy nienawiści, rasizmu i dyskryminacji.</li>
-                                <li>Zakaz prowokowania kłótni, nakręcania dram i psucia atmosfery.</li>
-                            </ul>
-                        </div>
-
-                        <div>
-                            <h4 class="font-pixel text-[11px] text-[#a855f7] mb-2">3. Czat, media i pingi</h4>
-                            <ul class="space-y-1.5 list-disc list-inside">
-                                <li>Zakaz spamu, floodu, ścian tekstu i nadużywania CAPSLOCKA.</li>
-                                <li>Zakaz pingowania bez powodu i tzw. ghost-pingów.</li>
-                                <li>Bezwzględny zakaz treści NSFW (+18), gore i skrajnych wulgaryzmów.</li>
-                                <li>Zakaz żebrania o rangi, Nitro czy itemy.</li>
-                            </ul>
-                        </div>
-
-                        <div>
-                            <h4 class="font-pixel text-[11px] text-[#a855f7] mb-2">4. Reklama, handel i bezpieczeństwo</h4>
-                            <ul class="space-y-1.5 list-disc list-inside">
-                                <li>Zakaz reklamowania innych serwerów i projektów bez zgody (także na PW).</li>
-                                <li>Zakaz handlu za prawdziwe pieniądze (RMT).</li>
-                                <li>Surowy zakaz scamów, wirusów, podejrzanych linków oraz doxxingu.</li>
-                            </ul>
-                        </div>
-
-                        <div>
-                            <h4 class="font-pixel text-[11px] text-[#a855f7] mb-2">5. Kanały głosowe</h4>
-                            <ul class="space-y-1.5 list-disc list-inside">
-                                <li>Zakaz przesterów (earrape), krzyku do mikrofonu i zagłuszania innych.</li>
-                                <li>Soundboardów i bindów używaj z umiarem.</li>
-                                <li>Zakaz nagrywania rozmów bez zgody obecnych osób.</li>
-                                <li>Zakaz trollowania przez ciągłe wchodzenie i wychodzenie z VC.</li>
-                            </ul>
-                        </div>
-
-                        <div>
-                            <h4 class="font-pixel text-[11px] text-[#a855f7] mb-2">6. Profile, nicki i konta</h4>
-                            <ul class="space-y-1.5 list-disc list-inside">
-                                <li>Nick, awatar i opis muszą być kulturalne i czytelne.</li>
-                                <li>Zakaz podszywania się pod administrację, boty i innych graczy.</li>
-                                <li>Zakaz multikont do omijania kar lub nabijania nagród.</li>
-                            </ul>
-                        </div>
-
-                        <div>
-                            <h4 class="font-pixel text-[11px] text-[#a855f7] mb-2">7. Kanały tematyczne i Minecraft</h4>
-                            <ul class="space-y-1.5 list-disc list-inside">
-                                <li>Pisz na kanałach zgodnie z ich tematem, a komendy botów wpisuj na właściwym kanale.</li>
-                                <li>Czat połączony z grą (DiscordSRV) podlega też regulaminowi Minecrafta.</li>
-                                <li>Zakaz wykorzystywania błędów botów i webhooków.</li>
-                            </ul>
-                        </div>
-
-                        <div>
-                            <h4 class="font-pixel text-[11px] text-[#a855f7] mb-2">8. Zgłoszenia i kary</h4>
-                            <ul class="space-y-1.5 list-disc list-inside">
-                                <li>Łamanie zasad zgłaszaj administracji (najlepiej ze screenem).</li>
-                                <li>Zakaz fałszywych zgłoszeń i utrudniania pracy administracji.</li>
-                                <li><strong class="text-white">Kary:</strong> upomnienie -&gt; warn -&gt; timeout -&gt; kick -&gt; ban.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ZAKŁADKA 2: REGULAMIN MINECRAFT (4 sekcje, bez znaku §) -->
-                <div id="panel-minecraft" class="hidden pixel-box p-5 sm:p-8">
+                <!-- ZAKŁADKA 1: REGULAMIN MINECRAFT (4 sekcje, aktywna domyślnie) -->
+                <div id="panel-minecraft" class="pixel-box p-5 sm:p-8">
                     <div class="flex items-center gap-3 pb-4 mb-6 border-b-2 border-[#2d3542]">
                         <!-- Pikselowy miecz SVG -->
                         <svg class="w-6 h-6 shrink-0" viewBox="0 0 16 16" shape-rendering="crispEdges">
-                            <rect x="11" y="2" width="3" height="3" fill="#22d3ee"/>
-                            <rect x="9" y="4" width="3" height="3" fill="#22d3ee"/>
-                            <rect x="7" y="6" width="3" height="3" fill="#22d3ee"/>
-                            <rect x="4" y="8" width="4" height="4" fill="#a855f7"/>
+                            <rect x="11" y="2" width="3" height="3" fill="#00e5ff"/>
+                            <rect x="9" y="4" width="3" height="3" fill="#00e5ff"/>
+                            <rect x="7" y="6" width="3" height="3" fill="#00e5ff"/>
+                            <rect x="4" y="8" width="4" height="4" fill="#9b59b6"/>
                             <rect x="2" y="12" width="3" height="2" fill="#b45309"/>
                         </svg>
                         <h3 class="font-pixel text-xs sm:text-sm text-[#4ade80]">REGULAMIN MINECRAFT KUBOLARCHIA</h3>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-lg text-slate-300 leading-snug">
                         <div>
-                            <h4 class="font-pixel text-[11px] text-[#4ade80] mb-2">1. Wspomagacze i błędy</h4>
+                            <h4 class="font-pixel text-[11px] text-[#4ade80] mb-2">1. Wspomagacze, mody i błędy</h4>
                             <ul class="space-y-1.5 list-disc list-inside">
                                 <li>Zakaz cheatów, X-Ray, kill aury, auto-clickerów, freecamów i modów dających przewagę.</li>
                                 <li>Zakaz wykorzystywania bugów serwera, duplikowania przedmiotów i omijania limitów.</li>
@@ -704,7 +593,7 @@
                         </div>
 
                         <div>
-                            <h4 class="font-pixel text-[11px] text-[#4ade80] mb-2">2. Budowle, teren i handel</h4>
+                            <h4 class="font-pixel text-[11px] text-[#4ade80] mb-2">2. Budowle, teren, handel i płynność</h4>
                             <ul class="space-y-1.5 list-disc list-inside">
                                 <li>Zakaz griefowania, niszczenia cudzych baz, podpalania, zalewania i kradzieży ze skrzyń.</li>
                                 <li>Zakaz lag-maszyn, przeładowanych farm entity i omijania systemów anty-AFK.</li>
@@ -722,11 +611,100 @@
                         </div>
 
                         <div>
-                            <h4 class="font-pixel text-[11px] text-[#4ade80] mb-2">4. Administracja i kary</h4>
+                            <h4 class="font-pixel text-[11px] text-[#4ade80] mb-2">4. Administracja, zachowanie i kary</h4>
                             <ul class="space-y-1.5 list-disc list-inside">
                                 <li>Zakaz podszywania się pod administrację oraz wyłudzania rang lub przedmiotów.</li>
                                 <li>Nieznajomość regulaminu nie zwalnia z jego przestrzegania.</li>
                                 <li><strong class="text-white">Kary:</strong> warn -&gt; mute / jail -&gt; ban czasowy lub perm.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ZAKŁADKA 2: REGULAMIN DISCORD (8 sekcji) -->
+                <div id="panel-discord" class="hidden pixel-box p-5 sm:p-8">
+                    <div class="flex items-center gap-3 pb-4 mb-6 border-b-2 border-[#2d3542]">
+                        <svg class="w-6 h-6 shrink-0" viewBox="0 0 16 16" shape-rendering="crispEdges" fill="#9b59b6">
+                            <rect x="3" y="2" width="10" height="12"/>
+                            <rect x="5" y="4" width="6" height="2" fill="#181c22"/>
+                            <rect x="5" y="8" width="6" height="2" fill="#181c22"/>
+                        </svg>
+                        <h3 class="font-pixel text-xs sm:text-sm text-[#00e5ff]">REGULAMIN DISCORD KUBOLARCHIA</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-lg text-slate-300 leading-snug">
+                        <div>
+                            <h4 class="font-pixel text-[11px] text-[#9b59b6] mb-2">1. Postanowienia ogólne</h4>
+                            <ul class="space-y-1.5 list-disc list-inside">
+                                <li>Dołączając na serwer, akceptujesz ten regulamin oraz zasady Discord ToS (13+).</li>
+                                <li>Nieznajomość zasad nie zwalnia z ich przestrzegania.</li>
+                                <li>Administracja może aktualizować regulamin i rozstrzygać sporne sytuacje zdrowym rozsądkiem.</li>
+                                <li>Zakaz celowego szukania luk i naginania zasad.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="font-pixel text-[11px] text-[#9b59b6] mb-2">2. Kultura osobista i relacje</h4>
+                            <ul class="space-y-1.5 list-disc list-inside">
+                                <li>Szanuj innych graczy oraz administrację — zakaz wyzwisk, nękania i gróźb.</li>
+                                <li>Zero mowy nienawiści, rasizmu i dyskryminacji.</li>
+                                <li>Zakaz prowokowania kłótni, nakręcania dram i psucia atmosfery.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="font-pixel text-[11px] text-[#9b59b6] mb-2">3. Czat tekstowy, media i pingi</h4>
+                            <ul class="space-y-1.5 list-disc list-inside">
+                                <li>Zakaz spamu, floodu, ścian tekstu i nadużywania CAPSLOCKA.</li>
+                                <li>Zakaz pingowania bez powodu i tzw. ghost-pingów.</li>
+                                <li>Bezwzględny zakaz treści NSFW (+18), gore i skrajnych wulgaryzmów.</li>
+                                <li>Zakaz żebrania o rangi, Nitro czy itemy.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="font-pixel text-[11px] text-[#9b59b6] mb-2">4. Reklama, handel i bezpieczeństwo</h4>
+                            <ul class="space-y-1.5 list-disc list-inside">
+                                <li>Zakaz reklamowania innych serwerów i projektów bez zgody (także na PW).</li>
+                                <li>Zakaz handlu za prawdziwe pieniądze (RMT).</li>
+                                <li>Surowy zakaz scamów, wirusów, podejrzanych linków oraz doxxingu.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="font-pixel text-[11px] text-[#9b59b6] mb-2">5. Kanały głosowe VC</h4>
+                            <ul class="space-y-1.5 list-disc list-inside">
+                                <li>Zakaz przesterów (earrape), krzyku do mikrofonu i zagłuszania innych.</li>
+                                <li>Soundboardów i bindów używaj z umiarem.</li>
+                                <li>Zakaz nagrywania rozmów bez zgody obecnych osób.</li>
+                                <li>Zakaz trollowania przez ciągłe wchodzenie i wychodzenie z VC.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="font-pixel text-[11px] text-[#9b59b6] mb-2">6. Profile, nicki i konta</h4>
+                            <ul class="space-y-1.5 list-disc list-inside">
+                                <li>Nick, awatar i opis muszą być kulturalne i czytelne.</li>
+                                <li>Zakaz podszywania się pod administrację, boty i innych graczy.</li>
+                                <li>Zakaz multikont do omijania kar lub nabijania nagród.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="font-pixel text-[11px] text-[#9b59b6] mb-2">7. Kanały tematyczne, boty i Minecraft</h4>
+                            <ul class="space-y-1.5 list-disc list-inside">
+                                <li>Pisz na kanałach zgodnie z ich tematem, a komendy botów wpisuj na właściwym kanale.</li>
+                                <li>Czat połączony z grą (DiscordSRV) podlega też regulaminowi Minecrafta.</li>
+                                <li>Zakaz wykorzystywania błędów botów i webhooków.</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4 class="font-pixel text-[11px] text-[#9b59b6] mb-2">8. Zgłoszenia, odwołania i taryfikator kar</h4>
+                            <ul class="space-y-1.5 list-disc list-inside">
+                                <li>Łamanie zasad zgłaszaj administracji (najlepiej ze screenem).</li>
+                                <li>Zakaz fałszywych zgłoszeń i utrudniania pracy administracji.</li>
+                                <li><strong class="text-white">Kary:</strong> upomnienie -&gt; warn -&gt; timeout -&gt; kick -&gt; ban.</li>
                             </ul>
                         </div>
                     </div>
@@ -736,7 +714,7 @@
     </main>
 
     <!-- 5. STOPKA -->
-    <footer class="relative z-10 bg-[#161a20] border-t-4 border-[#0d1014] py-8 px-4 sm:px-6">
+    <footer class="relative z-10 bg-[#181c22] border-t-4 border-[#0d1014] py-8 px-4 sm:px-6">
         <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
             <div class="flex items-center gap-3">
                 <div class="w-8 h-8 bg-[#20252c] border-2 border-[#0d1014] overflow-hidden shrink-0 flex items-center justify-center">
@@ -746,29 +724,34 @@
                         <rect x="4" y="1" width="5" height="2" fill="#ef4444"/>
                         <rect x="3" y="4" width="8" height="2" fill="#ffffff"/>
                         <rect x="4" y="6" width="2" height="8" fill="#ffffff"/>
-                        <rect x="6" y="9" width="2" height="2" fill="#22d3ee"/>
+                        <rect x="6" y="9" width="2" height="2" fill="#00e5ff"/>
                         <rect x="8" y="7" width="2" height="2" fill="#ffffff"/>
                         <rect x="8" y="11" width="2" height="2" fill="#ffffff"/>
                     </svg>
                 </div>
-                <span class="text-xs sm:text-sm text-slate-400">
-                    <strong class="text-white">KubolArchia</strong> • KubolArchia.aternos.me:54321 • Wbijaj pograć
+                <span class="text-lg text-slate-400">
+                    <strong class="text-white">KubolArchia © 2026</strong> • KubolArchia.aternos.me:54321
                 </span>
             </div>
 
-            <button onclick="copyText('KubolArchia.aternos.me', 'Skopiowano IP!')" class="pixel-btn btn-dark px-3 py-2 text-[10px]">
-                KOPIUJ IP
-            </button>
+            <div class="flex items-center gap-3">
+                <a href="https://bit.ly/KubolarchiaDiscord" target="_blank" rel="noopener noreferrer" onclick="playClick()" class="pixel-btn btn-discord px-3 py-2 text-[10px]">
+                    DISCORD
+                </a>
+                <button onclick="copyText('KubolArchia.aternos.me', 'Skopiowano IP!')" class="pixel-btn btn-dark px-3 py-2 text-[10px]">
+                    KOPIUJ IP
+                </button>
+            </div>
         </div>
     </footer>
 
-    <!-- Ukryty baner Easter Egg: KUBOL MODE UNLOCKED -->
+    <!-- Ukryty baner Easter Egg: SEKRETNY TRYB KUBOLA ODBLOKOWANY! -->
     <div id="kubol-banner" class="fixed top-24 left-1/2 -translate-x-1/2 -translate-y-12 opacity-0 pointer-events-none z-50">
         <div class="pixel-box px-5 py-3 border-[#4ade80] text-center">
             <div class="font-pixel text-xs sm:text-sm text-[#4ade80] pixel-text-shadow-sm">
-                ★ KUBOL MODE UNLOCKED! ★
+                ★ SEKRETNY TRYB KUBOLA ODBLOKOWANY! ★
             </div>
-            <div class="text-[11px] text-slate-300 mt-1">
+            <div class="text-base text-slate-300 mt-1">
                 Deszcz pikseli aktywowany!
             </div>
         </div>
@@ -938,15 +921,6 @@
                 btn.classList.add('btn-purple');
                 txt.textContent = 'KOPIUJ IP';
             }, 2000);
-        }
-
-        function handleDiscordClick(e) {
-            const href = e.currentTarget.getAttribute('href');
-            playClick();
-            if (href === '#discord-link') {
-                e.preventDefault();
-                showToast('PODMIEŃ LINK DISCORD W KODZIE!');
-            }
         }
 
         /* =========================================================
