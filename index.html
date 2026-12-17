@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>KubolArchia • Serwer Minecraft &amp; Discord</title>
+    <title>KubolArchia • Edycja Świąteczna | Serwer Minecraft &amp; Discord</title>
 
-    <!-- Nowoczesne czcionki + monospace pod IP i HUD -->
+    <!-- Czcionki nowoczesne + monospace -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
@@ -13,24 +13,16 @@
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Import Map dla Three.js (działa prosto na GitHub Pages) -->
-    <script type="importmap">
-    {
-        "imports": {
-            "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-            "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
-        }
-    }
-    </script>
-
     <style>
         :root {
-            --bg-main: #14171d;
-            --bg-dark: #101318;
-            --bg-panel: #1a1f28;
-            --border-subtle: rgba(255, 255, 255, 0.08);
+            --bg-main: #121620;
+            --bg-dark: #0e1118;
+            --bg-panel: #171c27;
+            --border-subtle: rgba(255, 255, 255, 0.09);
             --accent-purple: #a855f7;
             --accent-cyan: #00e5ff;
+            --accent-red: #ef4444;
+            --accent-gold: #facc15;
             --accent-green: #4ade80;
             --text-main: #e2e8f0;
             --text-muted: #94a3b8;
@@ -46,11 +38,12 @@
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
             overflow-x: hidden;
             background-image:
-                radial-gradient(circle at 15% 20%, rgba(168, 85, 247, 0.10), transparent 40%),
-                radial-gradient(circle at 85% 30%, rgba(0, 229, 255, 0.08), transparent 40%),
-                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+                radial-gradient(circle at 12% 15%, rgba(239, 68, 68, 0.12), transparent 38%),
+                radial-gradient(circle at 85% 20%, rgba(0, 229, 255, 0.10), transparent 40%),
+                radial-gradient(circle at 50% 80%, rgba(168, 85, 247, 0.10), transparent 45%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
         }
 
         .font-display {
@@ -60,7 +53,7 @@
             font-family: 'JetBrains Mono', monospace;
         }
 
-        /* Nowoczesny scrollbar */
+        /* Scrollbar świąteczny */
         ::-webkit-scrollbar {
             width: 10px;
         }
@@ -68,33 +61,71 @@
             background: var(--bg-dark);
         }
         ::-webkit-scrollbar-thumb {
-            background: linear-gradient(180deg, var(--accent-purple), var(--accent-cyan));
+            background: linear-gradient(180deg, #ef4444, #a855f7, #00e5ff);
             border-radius: 999px;
             border: 2px solid var(--bg-dark);
         }
 
-        /* Nowoczesne panele w stylu KubolArchii */
+        /* Świąteczne lampki pod nawigacją */
+        .xmas-lights {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            width: 100%;
+            height: 16px;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .xmas-bulb {
+            width: 8px;
+            height: 11px;
+            border-radius: 0 0 50% 50%;
+            position: relative;
+            animation: bulbGlow 2.2s ease-in-out infinite;
+        }
+        .xmas-bulb::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: 2px;
+            width: 4px;
+            height: 3px;
+            background: #334155;
+            border-radius: 1px;
+        }
+        .bulb-red    { background: #ef4444; box-shadow: 0 2px 10px #ef4444; animation-delay: 0s; }
+        .bulb-cyan   { background: #00e5ff; box-shadow: 0 2px 10px #00e5ff; animation-delay: 0.45s; }
+        .bulb-gold   { background: #facc15; box-shadow: 0 2px 10px #facc15; animation-delay: 0.9s; }
+        .bulb-purple { background: #c084fc; box-shadow: 0 2px 10px #c084fc; animation-delay: 1.35s; }
+        .bulb-green  { background: #4ade80; box-shadow: 0 2px 10px #4ade80; animation-delay: 1.8s; }
+
+        @keyframes bulbGlow {
+            0%, 100% { opacity: 0.55; transform: scale(0.95); }
+            50%      { opacity: 1; transform: scale(1.1); }
+        }
+
+        /* Panele i karty */
         .ka-panel {
-            background: rgba(22, 26, 34, 0.85);
+            background: rgba(20, 25, 36, 0.86);
             backdrop-filter: blur(12px);
             border: 1px solid var(--border-subtle);
             border-radius: 1rem;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
         }
 
         .ka-card {
-            background: rgba(26, 31, 40, 0.78);
+            background: rgba(23, 28, 39, 0.8);
             border: 1px solid var(--border-subtle);
             border-radius: 1rem;
             transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
         }
         .ka-card:hover {
-            border-color: rgba(168, 85, 247, 0.45);
+            border-color: rgba(0, 229, 255, 0.45);
             transform: translateY(-3px);
-            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35), 0 0 20px rgba(168, 85, 247, 0.12);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35), 0 0 22px rgba(168, 85, 247, 0.14);
         }
 
-        /* Przyciski KubolArchia */
+        /* Przyciski */
         .ka-btn {
             display: inline-flex;
             align-items: center;
@@ -120,10 +151,10 @@
             color: #ffffff;
             box-shadow: 0 4px 16px rgba(147, 51, 234, 0.35);
         }
-        .btn-cyan {
-            background: linear-gradient(135deg, #00e5ff, #06b6d4);
-            color: #0b1016;
-            box-shadow: 0 4px 16px rgba(0, 229, 255, 0.3);
+        .btn-xmas {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: #ffffff;
+            box-shadow: 0 4px 16px rgba(239, 68, 68, 0.35);
         }
         .btn-green {
             background: linear-gradient(135deg, #4ade80, #22c55e);
@@ -131,8 +162,8 @@
             box-shadow: 0 4px 16px rgba(74, 222, 128, 0.35);
         }
         .btn-dark {
-            background: rgba(43, 50, 62, 0.9);
-            border: 1px solid rgba(255, 255, 255, 0.09);
+            background: rgba(40, 48, 62, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             color: #e2e8f0;
         }
         .btn-discord {
@@ -141,7 +172,6 @@
             box-shadow: 0 4px 16px rgba(88, 101, 242, 0.35);
         }
 
-        /* Ostre piksele tylko dla samego logo i łapki z MC */
         .pixel-art {
             image-rendering: pixelated;
             image-rendering: crisp-edges;
@@ -158,10 +188,11 @@
 
         .hero-logo-frame {
             border-radius: 1.25rem;
-            border: 2px solid rgba(168, 85, 247, 0.65);
-            background: #101318;
+            border: 2px solid rgba(239, 68, 68, 0.65);
+            background: #0e1118;
             box-shadow:
-                0 0 28px rgba(168, 85, 247, 0.25),
+                0 0 28px rgba(239, 68, 68, 0.22),
+                0 0 45px rgba(168, 85, 247, 0.20),
                 0 12px 28px rgba(0, 0, 0, 0.5);
             transform-style: preserve-3d;
             transition: transform 0.14s ease-out, border-color 0.3s ease, box-shadow 0.3s ease;
@@ -183,144 +214,75 @@
             100% { transform: scale(1, 1); }
         }
 
-        /* Ramka na widok 3D spawnu */
-        .spawn-viewer-frame {
+        /* Ramka galerii zdjęć z serwera */
+        .gallery-frame {
             position: relative;
             border-radius: 1.25rem;
-            border: 2px solid rgba(168, 85, 247, 0.55);
+            border: 2px solid rgba(168, 85, 247, 0.5);
             background: #0d1016;
             box-shadow:
-                0 0 0 1px rgba(0, 229, 255, 0.15),
-                0 0 40px rgba(139, 92, 246, 0.18),
-                0 18px 40px rgba(0, 0, 0, 0.55);
+                0 0 0 1px rgba(0, 229, 255, 0.16),
+                0 0 40px rgba(168, 85, 247, 0.16),
+                0 18px 42px rgba(0, 0, 0, 0.55);
             overflow: hidden;
         }
 
-        /* Celownik w 3D */
-        .mc-crosshair {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 18px;
-            height: 18px;
-            transform: translate(-50%, -50%);
-            pointer-events: none;
-            z-index: 20;
-        }
-        .mc-crosshair::before,
-        .mc-crosshair::after {
-            content: '';
-            position: absolute;
-            background: rgba(255, 255, 255, 0.9);
-            box-shadow: 0 0 3px rgba(0, 0, 0, 0.85);
-        }
-        .mc-crosshair::before {
-            top: 8px;
-            left: 0;
-            width: 18px;
-            height: 2px;
-        }
-        .mc-crosshair::after {
-            top: 0;
-            left: 8px;
-            width: 2px;
-            height: 18px;
+        .gallery-img-fade {
+            transition: opacity 0.25s ease, transform 0.35s ease;
         }
 
-        /* Łapka w widoku 3D (hand.png + bobbing) */
-        #mc-hand-wrap {
-            position: absolute;
-            right: -12px;
-            bottom: -18px;
-            width: 220px;
-            height: 220px;
-            pointer-events: none;
-            z-index: 15;
-            transform-origin: bottom right;
-            will-change: transform;
-        }
-        @media (max-width: 640px) {
-            #mc-hand-wrap {
-                width: 150px;
-                height: 150px;
-            }
-        }
-
-        /* Hotbar Minecraftowy (nowoczesny styl KubolArchii) */
-        .mc-hotbar {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            padding: 5px;
-            background: rgba(14, 17, 23, 0.82);
+        .gallery-nav-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 999px;
+            background: rgba(14, 17, 24, 0.78);
             backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            border-radius: 0.75rem;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
-        }
-        .mc-slot {
-            width: 38px;
-            height: 38px;
-            border-radius: 0.45rem;
-            background: rgba(30, 36, 48, 0.85);
-            border: 1.5px solid rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
-            position: relative;
             cursor: pointer;
-            transition: border-color 0.12s ease, transform 0.12s ease, background-color 0.12s ease;
+            transition: background-color 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
         }
-        .mc-slot:hover {
-            background: rgba(45, 53, 70, 0.9);
-        }
-        .mc-slot.active {
-            border-color: #00e5ff;
-            background: rgba(168, 85, 247, 0.22);
-            box-shadow: 0 0 12px rgba(0, 229, 255, 0.45);
+        .gallery-nav-btn:hover {
+            background: rgba(168, 85, 247, 0.85);
+            border-color: rgba(0, 229, 255, 0.8);
             transform: scale(1.06);
         }
-        .mc-slot-num {
-            position: absolute;
-            top: 2px;
-            left: 4px;
-            font-size: 9px;
-            font-family: 'JetBrains Mono', monospace;
-            color: rgba(255, 255, 255, 0.45);
-            line-height: 1;
+
+        .gallery-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.28);
+            cursor: pointer;
+            transition: all 0.2s ease;
         }
-        @media (max-width: 640px) {
-            .mc-slot {
-                width: 30px;
-                height: 30px;
-            }
+        .gallery-dot.active {
+            width: 24px;
+            background: linear-gradient(90deg, #ef4444, #facc15, #00e5ff);
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
         }
 
-        /* Małe okienko GUI Shulkera */
-        .shulker-gui-box {
-            background: rgba(18, 22, 30, 0.96);
-            border: 2px solid rgba(168, 85, 247, 0.7);
-            border-radius: 1rem;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 30px rgba(168, 85, 247, 0.25);
-        }
-        .shulker-slot {
-            width: 40px;
+        .thumb-btn {
+            width: 64px;
             height: 40px;
-            background: rgba(11, 14, 20, 0.9);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 0.45rem;
-            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
-            transition: border-color 0.12s ease, background-color 0.12s ease;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            border: 2px solid transparent;
+            opacity: 0.6;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            flex-shrink: 0;
         }
-        .shulker-slot:hover {
-            border-color: rgba(0, 229, 255, 0.65);
-            background: rgba(34, 41, 56, 0.9);
+        .thumb-btn:hover {
+            opacity: 0.9;
         }
-        @media (max-width: 640px) {
-            .shulker-slot {
-                width: 30px;
-                height: 30px;
-            }
+        .thumb-btn.active {
+            border-color: #00e5ff;
+            opacity: 1;
+            box-shadow: 0 0 12px rgba(0, 229, 255, 0.4);
         }
 
         /* Zakładki regulaminu */
@@ -346,19 +308,19 @@
 </head>
 <body class="relative min-h-screen flex flex-col">
 
-    <!-- Subtelne unoszące się cząsteczki w tle -->
-    <canvas id="bg-pixels" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+    <!-- Padający śnieg w tle -->
+    <canvas id="bg-snow" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
     <!-- Efekty FX (kliknięcie logo / Easter Egg) -->
     <canvas id="fx-pixels" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
 
     <!-- 1. NAWIGACJA -->
-    <header class="sticky top-0 z-40 bg-[#101318]/90 backdrop-blur-md border-b border-white/10">
+    <header class="sticky top-0 z-40 bg-[#0e1118]/90 backdrop-blur-md border-b border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
             <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
                 <!-- Logo + Nazwa -->
                 <a href="#start" class="flex items-center gap-3 group" onclick="playClick()">
-                    <div class="w-10 h-10 rounded-xl bg-[#1a1f28] border border-purple-500/40 shadow-md overflow-hidden shrink-0 flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <div class="w-10 h-10 rounded-xl bg-[#171c27] border border-red-400/50 shadow-md overflow-hidden shrink-0 flex items-center justify-center group-hover:scale-105 transition-transform">
                         <img src="logo.png" alt="KubolArchia" class="pixel-art w-full h-full object-cover" onerror="showFallbackSvg(this)">
                         <svg class="hidden w-full h-full" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
                             <rect width="16" height="16" fill="#2e1065"/>
@@ -376,9 +338,14 @@
                             <rect x="10" y="12" width="2" height="2" fill="#ffffff"/>
                         </svg>
                     </div>
-                    <span class="font-display font-extrabold text-base sm:text-lg text-white tracking-wide group-hover:text-[#00e5ff] transition-colors">
-                        KUBOLARCHIA
-                    </span>
+                    <div class="flex items-center gap-2">
+                        <span class="font-display font-extrabold text-base sm:text-lg text-white tracking-wide group-hover:text-[#00e5ff] transition-colors">
+                            KUBOLARCHIA
+                        </span>
+                        <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-red-500/15 border border-red-400/40 text-[10px] font-display font-bold text-red-300 tracking-wider">
+                            ❄ ŚWIĘTA
+                        </span>
+                    </div>
                 </a>
 
                 <!-- Linki nawigacji (Desktop) -->
@@ -388,9 +355,16 @@
                     <a href="#regulamin" onclick="playClick()" class="hover:text-[#00e5ff] transition-colors">REGULAMIN</a>
                 </nav>
 
-                <!-- Przyciski po prawej: SFX + Discord + Menu mobilne -->
-                <div class="flex items-center gap-2.5">
-                    <button id="sfx-toggle" onclick="toggleSfx()" class="ka-btn btn-dark px-3 py-2 text-xs" title="Włącz lub wycisz dźwięki">
+                <!-- Przyciski po prawej -->
+                <div class="flex items-center gap-2">
+                    <!-- Przełącznik śniegu -->
+                    <button id="snow-toggle" onclick="toggleSnow()" class="ka-btn btn-dark px-2.5 py-2 text-xs" title="Włącz lub wyłącz padający śnieg">
+                        <span class="text-[#00e5ff]">❄</span>
+                        <span id="snow-label" class="hidden sm:inline">ŚNIEG: ON</span>
+                    </button>
+
+                    <!-- Przełącznik dźwięków -->
+                    <button id="sfx-toggle" onclick="toggleSfx()" class="ka-btn btn-dark px-2.5 py-2 text-xs" title="Włącz lub wycisz dźwięki">
                         <svg id="sfx-icon-on" class="w-4 h-4 text-[#4ade80]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                             <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
@@ -419,6 +393,26 @@
             </div>
         </div>
 
+        <!-- Świąteczne lampki pod paskiem nawigacji -->
+        <div class="xmas-lights" aria-hidden="true">
+            <span class="xmas-bulb bulb-red"></span>
+            <span class="xmas-bulb bulb-cyan"></span>
+            <span class="xmas-bulb bulb-gold"></span>
+            <span class="xmas-bulb bulb-purple"></span>
+            <span class="xmas-bulb bulb-green"></span>
+            <span class="xmas-bulb bulb-red"></span>
+            <span class="xmas-bulb bulb-cyan"></span>
+            <span class="xmas-bulb bulb-gold"></span>
+            <span class="xmas-bulb bulb-purple"></span>
+            <span class="xmas-bulb bulb-green"></span>
+            <span class="xmas-bulb bulb-red hidden sm:inline-block"></span>
+            <span class="xmas-bulb bulb-cyan hidden sm:inline-block"></span>
+            <span class="xmas-bulb bulb-gold hidden md:inline-block"></span>
+            <span class="xmas-bulb bulb-purple hidden md:inline-block"></span>
+            <span class="xmas-bulb bulb-green hidden lg:inline-block"></span>
+            <span class="xmas-bulb bulb-red hidden lg:inline-block"></span>
+        </div>
+
         <!-- Menu mobilne -->
         <div id="mobile-menu" class="hidden md:hidden bg-[#141820] border-t border-white/10 px-4 py-4 space-y-2.5">
             <a href="#start" onclick="closeMobileMenu(); playClick();" class="block font-display font-semibold text-sm text-slate-200 hover:text-[#00e5ff] py-2">START</a>
@@ -433,9 +427,19 @@
     <!-- GŁÓWNA ZAWARTOŚĆ -->
     <main class="relative z-10 flex-grow">
 
-        <!-- 2. SEKCJA HERO (Układ 2-kolumnowy: Lewa strona Logo + Info, Prawa strona Widok 3D Spawnu) -->
-        <section id="start" class="pt-10 pb-16 sm:pt-14 sm:pb-24 px-4 sm:px-6">
+        <!-- 2. SEKCJA HERO (Układ 2-kolumnowy: Lewa strona Logo + Info, Prawa strona Galeria Zdjęć z Serwera) -->
+        <section id="start" class="pt-8 pb-16 sm:pt-12 sm:pb-24 px-4 sm:px-6">
             <div class="max-w-7xl mx-auto">
+
+                <!-- Świąteczny pasek eventowy nad Hero -->
+                <div class="mb-8 flex justify-center lg:justify-start">
+                    <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-red-500/15 via-purple-500/15 to-cyan-500/15 border border-red-400/35 text-xs sm:text-sm font-display font-semibold text-slate-200 shadow-md">
+                        <span class="text-red-400">🎄</span>
+                        <span>Wigilia tuż tuż! Na serwerze szykuje się świąteczny event</span>
+                        <span class="px-2 py-0.5 rounded-full bg-[#4ade80]/20 text-[#4ade80] font-bold text-xs">2x HAJS</span>
+                    </div>
+                </div>
+
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
 
                     <!-- LEWA KOLUMNA: Logo, Tytuł, Podtytuł, IP i Przyciski -->
@@ -466,7 +470,7 @@
 
                             <div class="mt-3 flex items-center gap-2 text-xs text-slate-400 font-mono-read">
                                 <span>kliknij logo :)</span>
-                                <span id="click-counter-badge" class="hidden px-2 py-0.5 rounded-md bg-[#1a1f28] border border-cyan-400/40 text-[#00e5ff] font-bold text-[11px]">
+                                <span id="click-counter-badge" class="hidden px-2 py-0.5 rounded-md bg-[#171c27] border border-cyan-400/40 text-[#00e5ff] font-bold text-[11px]">
                                     x0
                                 </span>
                             </div>
@@ -479,11 +483,11 @@
 
                         <!-- Podtytuł -->
                         <p class="text-base sm:text-lg text-slate-300 mb-6 max-w-md">
-                            Serwer Minecraft Paper + Społeczność Discord
+                            Serwer Minecraft Paper + Społeczność Discord • Edycja Zimowa ❄
                         </p>
 
                         <!-- Kompaktowy panel IP -->
-                        <div class="ka-panel w-full p-4 mb-5 text-left">
+                        <div class="ka-panel w-full p-4 mb-5 text-left border-purple-500/25">
                             <div class="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b border-white/10">
                                 <div class="flex items-center gap-2">
                                     <span class="w-2.5 h-2.5 rounded-full bg-[#4ade80] shadow-[0_0_8px_#4ade80]"></span>
@@ -505,7 +509,7 @@
                                     </div>
                                 </div>
 
-                                <button id="copy-ip-btn" onclick="copyIpButton()" class="ka-btn btn-purple px-4 py-2.5 text-xs shrink-0">
+                                <button id="copy-ip-btn" onclick="copyIpButton()" class="ka-btn btn-xmas px-4 py-2.5 text-xs shrink-0">
                                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                         <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                                         <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
@@ -526,111 +530,59 @@
                         </div>
                     </div>
 
-                    <!-- PRAWA KOLUMNA: WIDOK SPAWNU 3D -->
+                    <!-- PRAWA KOLUMNA: GALERIA ZDJĘĆ Z SERWERA (podglad1.png, podglad2.png, itd.) -->
                     <div class="lg:col-span-7 w-full">
-                        <div id="spawn-viewer-container" class="spawn-viewer-frame w-full h-[380px] sm:h-[460px] lg:h-[500px]">
-
-                            <!-- Ekran startowy przed załadowaniem 3D (Przycisk "Zobacz spawn") -->
-                            <div id="spawn-overlay-start" class="absolute inset-0 z-30 flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#131722] via-[#171226] to-[#0f1722]">
-                                <div class="w-16 h-16 rounded-2xl bg-purple-500/15 border border-purple-400/40 flex items-center justify-center mb-4 shadow-[0_0_25px_rgba(168,85,247,0.25)]">
-                                    <svg class="w-8 h-8 text-[#00e5ff]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-                                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-                                        <line x1="12" y1="22.08" x2="12" y2="12"></line>
-                                    </svg>
+                        <div class="gallery-frame w-full">
+                            <!-- Górny pasek galerii -->
+                            <div class="flex items-center justify-between px-4 py-3 bg-[#10141e]/95 border-b border-white/10">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[#00e5ff]">❄</span>
+                                    <span class="font-display font-bold text-xs sm:text-sm text-white tracking-wide">PODGLĄD SERWERA</span>
                                 </div>
-                                <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mb-2">
-                                    Interaktywny Spawn <span class="text-[#00e5ff]">3D</span>
-                                </h2>
-                                <p class="text-sm sm:text-base text-slate-400 max-w-md mb-6">
-                                    Wejdź na spawn KubolArchii prosto w przeglądarce — chodź po mapie (WASD), rozglądaj się myszką i zaglądaj do shulkerów.
-                                </p>
-                                <button id="btn-load-spawn" class="ka-btn btn-purple px-7 py-3.5 text-sm sm:text-base shadow-lg">
-                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                                    </svg>
-                                    <span>Zobacz spawn</span>
-                                </button>
-                                <div class="mt-4 text-xs text-slate-500 font-mono-read">
-                                    Ładuje model spawn.glb • Sterowanie: WASD + Mysz + PPM/E na shulkerze
-                                </div>
-                            </div>
-
-                            <!-- Ekran ładowania modelu -->
-                            <div id="spawn-overlay-loading" class="hidden absolute inset-0 z-30 flex flex-col items-center justify-center p-6 text-center bg-[#0f131b]/95">
-                                <div class="w-12 h-12 rounded-full border-4 border-purple-500/30 border-t-[#00e5ff] animate-spin mb-4"></div>
-                                <div id="spawn-loading-text" class="font-display font-bold text-lg text-white">Ładowanie spawnu 3D...</div>
-                                <div class="w-56 h-2 bg-white/10 rounded-full overflow-hidden mt-3">
-                                    <div id="spawn-loading-bar" class="h-full bg-gradient-to-r from-[#a855f7] to-[#00e5ff] w-0 transition-all duration-150"></div>
-                                </div>
-                                <div id="spawn-loading-error" class="hidden mt-4 text-xs text-red-400 max-w-sm font-mono-read"></div>
-                            </div>
-
-                            <!-- Kontener na Canvas Three.js -->
-                            <div id="spawn-3d-canvas-host" class="w-full h-full relative"></div>
-
-                            <!-- HUD 3D (pokazuje się po załadowaniu modelu) -->
-                            <div id="spawn-hud" class="hidden absolute inset-0 pointer-events-none z-20">
-                                <!-- Górny pasek HUD -->
-                                <div class="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-auto">
-                                    <div id="spawn-controls-hint" class="px-3 py-1.5 rounded-lg bg-[#101318]/80 backdrop-blur-md border border-white/10 text-[11px] font-mono-read text-slate-300">
-                                        Kliknij ekran, aby się rozglądać • <span class="text-[#00e5ff]">WASD</span> ruch • <span class="text-purple-400">PPM / E</span> shulker • <span class="text-slate-400">ESC</span> kursor
-                                    </div>
-                                    <button id="btn-fullscreen-3d" class="ka-btn btn-dark px-2.5 py-1.5 text-xs" title="Pełny ekran">
-                                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                            <polyline points="15 3 21 3 21 9"></polyline>
-                                            <polyline points="9 21 3 21 3 15"></polyline>
-                                            <line x1="21" y1="3" x2="14" y2="10"></line>
-                                            <line x1="3" y1="21" x2="10" y2="14"></line>
-                                        </svg>
+                                <div class="flex items-center gap-2">
+                                    <span id="gallery-counter" class="font-mono-read text-xs text-slate-400">Ładowanie...</span>
+                                    <button id="gallery-zoom-btn" onclick="openLightbox()" class="hidden px-2.5 py-1 rounded-md bg-white/5 hover:bg-white/15 border border-white/10 text-[11px] font-mono-read text-slate-200 cursor-pointer transition-colors" title="Powiększ zdjęcie">
+                                        Powiększ
                                     </button>
                                 </div>
-
-                                <!-- Celownik -->
-                                <div class="mc-crosshair"></div>
-
-                                <!-- Podpowiedź interakcji z Shulkerem -->
-                                <div id="shulker-prompt" class="hidden absolute top-[55%] left-1/2 -translate-x-1/2 px-3 py-1.5 rounded-lg bg-[#101318]/90 border border-purple-400/60 text-xs font-display font-semibold text-white shadow-lg">
-                                    <span class="text-[#00e5ff]">[PPM / E]</span> Otwórz <span id="shulker-prompt-name">Shulker</span>
-                                </div>
-
-                                <!-- Łapka z bobbingiem (hand.png) -->
-                                <div id="mc-hand-wrap">
-                                    <img id="mc-hand-img" src="hand.png" alt="Łapka" class="pixel-art w-full h-full object-contain drop-shadow-[0_8px_16px_rgba(0,0,0,0.6)]" onerror="showFallbackHand(this)">
-                                    <!-- Fallback jeśli nie wrzucono jeszcze hand.png -->
-                                    <div id="mc-hand-fallback" class="hidden w-full h-full flex items-end justify-end pr-6 pb-2">
-                                        <div class="w-20 h-36 rounded-t-xl bg-gradient-to-b from-[#d9a077] to-[#b57b52] border-2 border-[#7c4f31] rotate-[-18deg] shadow-2xl"></div>
-                                    </div>
-                                </div>
-
-                                <!-- Hotbar (9 slotów) -->
-                                <div class="absolute bottom-3 left-1/2 -translate-x-1/2 pointer-events-auto">
-                                    <div id="mc-hotbar" class="mc-hotbar"></div>
-                                </div>
                             </div>
 
-                            <!-- Małe okienko GUI Shulkera (puste 27 slotów 9x3) -->
-                            <div id="shulker-gui-modal" class="hidden absolute inset-0 z-40 flex items-center justify-center bg-black/55 backdrop-blur-xs p-3">
-                                <div class="shulker-gui-box p-4 max-w-md w-full">
-                                    <div class="flex items-center justify-between gap-2 pb-3 mb-3 border-b border-white/10">
-                                        <div class="flex items-center gap-2">
-                                            <span id="shulker-gui-dot" class="w-3 h-3 rounded-sm bg-purple-500"></span>
-                                            <h3 id="shulker-gui-title" class="font-display font-bold text-sm text-white">Shulker Box</h3>
-                                        </div>
-                                        <button id="btn-close-shulker" class="px-2.5 py-1 rounded-md bg-white/5 hover:bg-white/15 text-xs font-mono-read text-slate-300 cursor-pointer">
-                                            ESC / ✕
-                                        </button>
-                                    </div>
+                            <!-- Główne okno zdjęcia -->
+                            <div id="gallery-stage" class="relative w-full h-[280px] sm:h-[360px] lg:h-[400px] bg-[#0b0e14] flex items-center justify-center overflow-hidden group">
+                                <!-- Aktywne zdjęcie -->
+                                <img id="gallery-main-img" src="" alt="Podgląd serwera KubolArchia" class="hidden gallery-img-fade w-full h-full object-cover cursor-zoom-in" onclick="openLightbox()">
 
-                                    <!-- 27 pustych slotów (3 rzędy x 9 kolumn) -->
-                                    <div id="shulker-slots-grid" class="grid grid-cols-9 gap-1.5 justify-items-center"></div>
-
-                                    <div class="mt-3 text-center text-[11px] font-mono-read text-slate-500">
-                                        Skrzynka jest aktualnie pusta • Podgląd dropów wkrótce
+                                <!-- Placeholder jeśli nie ma jeszcze podglad1.png -->
+                                <div id="gallery-empty" class="hidden flex flex-col items-center justify-center text-center p-6 max-w-md">
+                                    <div class="w-14 h-14 rounded-2xl bg-purple-500/15 border border-purple-400/40 flex items-center justify-center mb-3 text-2xl">
+                                        📸
                                     </div>
+                                    <div class="font-display font-bold text-lg text-white mb-1">Brak zdjęć podglądu</div>
+                                    <p class="text-xs sm:text-sm text-slate-400 font-mono-read">
+                                        Wrzuć do folderu strony pliki <span class="text-[#00e5ff]">podglad1.png</span>, <span class="text-[#00e5ff]">podglad2.png</span> itd. — galeria sama je wykryje i wyświetli!
+                                    </p>
                                 </div>
+
+                                <!-- Strzałki nawigacji -->
+                                <button id="gallery-prev" onclick="prevSlide()" class="hidden gallery-nav-btn absolute left-3 top-1/2 -translate-y-1/2 z-10" aria-label="Poprzednie zdjęcie">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="15 18 9 12 15 6"></polyline>
+                                    </svg>
+                                </button>
+                                <button id="gallery-next" onclick="nextSlide()" class="hidden gallery-nav-btn absolute right-3 top-1/2 -translate-y-1/2 z-10" aria-label="Następne zdjęcie">
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="9 18 15 12 9 6"></polyline>
+                                    </svg>
+                                </button>
+
+                                <!-- Kropki na dole zdjęcia -->
+                                <div id="gallery-dots" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-white/10"></div>
                             </div>
 
+                            <!-- Pasek miniaturek -->
+                            <div id="gallery-thumbs-wrap" class="hidden px-4 py-3 bg-[#10141e]/95 border-t border-white/10 flex items-center gap-2.5 overflow-x-auto">
+                                <div id="gallery-thumbs" class="flex items-center gap-2"></div>
+                            </div>
                         </div>
                     </div>
 
@@ -639,7 +591,7 @@
         </section>
 
         <!-- 3. SEKCJA INFO: INFORMACJE O SERWERZE -->
-        <section id="info" class="py-16 px-4 sm:px-6 border-t border-white/10 bg-[#101318]/70">
+        <section id="info" class="py-16 px-4 sm:px-6 border-t border-white/10 bg-[#0e1118]/75">
             <div class="max-w-6xl mx-auto">
                 <div class="text-center mb-12">
                     <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white mb-2">
@@ -683,15 +635,19 @@
 
                     <!-- Kafelek 3 -->
                     <div class="ka-card p-6 flex items-start gap-4">
-                        <div class="w-12 h-12 rounded-xl bg-green-500/10 border border-green-400/30 flex items-center justify-center shrink-0 text-[#4ade80]">
+                        <div class="w-12 h-12 rounded-xl bg-red-500/10 border border-red-400/35 flex items-center justify-center shrink-0 text-red-400">
                             <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                <polyline points="20 12 20 22 4 22 4 12"></polyline>
+                                <rect x="2" y="7" width="20" height="5"></rect>
+                                <line x1="12" y1="22" x2="12" y2="7"></line>
+                                <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+                                <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
                             </svg>
                         </div>
                         <div>
-                            <h3 class="font-display font-bold text-base text-white mb-1.5">Zero podatków &amp; Fair Play</h3>
+                            <h3 class="font-display font-bold text-base text-white mb-1.5">Święta &amp; Fair Play</h3>
                             <p class="text-sm text-slate-300 leading-relaxed">
-                                Czysta rozgrywka bez pay-to-win. Uczciwe wymiany, własne emotki i normalna ekipa.
+                                Zero pay-to-win, świąteczny klimat na spawnie, eventy, własne itemy i normalna ekipa.
                             </p>
                         </div>
                     </div>
@@ -856,10 +812,10 @@
     </main>
 
     <!-- 5. STOPKA -->
-    <footer class="relative z-10 bg-[#101318] border-t border-white/10 py-8 px-4 sm:px-6">
+    <footer class="relative z-10 bg-[#0e1118] border-t border-white/10 py-8 px-4 sm:px-6">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
             <div class="flex items-center gap-3">
-                <div class="w-8 h-8 rounded-lg bg-[#1a1f28] border border-white/10 overflow-hidden shrink-0 flex items-center justify-center">
+                <div class="w-8 h-8 rounded-lg bg-[#171c27] border border-white/10 overflow-hidden shrink-0 flex items-center justify-center">
                     <img src="logo.png" alt="KubolArchia" class="pixel-art w-full h-full object-cover" onerror="showFallbackSvg(this)">
                     <svg class="hidden w-full h-full" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
                         <rect width="16" height="16" fill="#2e1065"/>
@@ -872,7 +828,7 @@
                     </svg>
                 </div>
                 <span class="text-sm text-slate-400">
-                    <strong class="text-white">KubolArchia © 2026</strong> • <span class="font-mono-read">KubolArchia.aternos.me:54321</span>
+                    <strong class="text-white">KubolArchia © 2026</strong> • Wesołych Świąt! ❄ • <span class="font-mono-read">KubolArchia.aternos.me:54321</span>
                 </span>
             </div>
 
@@ -887,14 +843,33 @@
         </div>
     </footer>
 
+    <!-- Lightbox (powiększenie zdjęcia na pełny ekran) -->
+    <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4" onclick="closeLightbox(event)">
+        <div class="relative max-w-5xl w-full flex flex-col items-center">
+            <button onclick="closeLightbox()" class="absolute -top-11 right-0 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-mono-read cursor-pointer">
+                ESC / Zamknij ✕
+            </button>
+            <img id="lightbox-img" src="" alt="Powiększony podgląd" class="max-h-[82vh] w-auto rounded-xl border border-white/15 shadow-2xl">
+            <div class="mt-3 flex items-center gap-4">
+                <button onclick="prevSlide(true)" class="gallery-nav-btn" aria-label="Poprzednie">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+                <span id="lightbox-caption" class="font-mono-read text-xs text-slate-300"></span>
+                <button onclick="nextSlide(true)" class="gallery-nav-btn" aria-label="Następne">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- Ukryty baner Easter Egg -->
     <div id="kubol-banner" class="fixed top-24 left-1/2 -translate-x-1/2 -translate-y-12 opacity-0 pointer-events-none z-50">
         <div class="ka-panel px-6 py-3.5 border-[#4ade80]/60 text-center">
             <div class="font-display font-bold text-sm sm:text-base text-[#4ade80]">
-                ★ SEKRETNY TRYB KUBOLA ODBLOKOWANY! ★
+                ★ ŚWIĄTECZNY TRYB KUBOLA ODBLOKOWANY! ★
             </div>
             <div class="text-xs text-slate-300 mt-0.5">
-                Deszcz cząsteczek aktywowany!
+                Świąteczne konfetti aktywowane!
             </div>
         </div>
     </div>
@@ -907,8 +882,10 @@
         </div>
     </div>
 
-    <!-- SKRYPT UI, SFX, LOGO & TŁA -->
     <script>
+        /* =========================================================
+           1. FALLBACK LOGO
+           ========================================================= */
         function showFallbackSvg(imgEl) {
             imgEl.style.display = 'none';
             if (imgEl.nextElementSibling) {
@@ -917,13 +894,9 @@
             }
         }
 
-        function showFallbackHand(imgEl) {
-            imgEl.style.display = 'none';
-            const fb = document.getElementById('mc-hand-fallback');
-            if (fb) fb.classList.remove('hidden');
-        }
-
-        /* --- DŹWIĘKI 8-BIT --- */
+        /* =========================================================
+           2. DŹWIĘKI (Web Audio API)
+           ========================================================= */
         let audioCtx = null;
         let sfxEnabled = true;
 
@@ -975,10 +948,6 @@
                 playTone(n, 0.12, 'triangle', 0.08, idx * 0.08);
             });
         }
-        function playShulkerOpen() {
-            playTone(220, 0.08, 'sine', 0.08, 0);
-            playTone(340, 0.12, 'triangle', 0.08, 0.06);
-        }
 
         function toggleSfx() {
             sfxEnabled = !sfxEnabled;
@@ -997,7 +966,174 @@
             }
         }
 
-        /* --- TOAST I KOPIOWANIE --- */
+        /* =========================================================
+           3. AUTO-GALERIA ZDJĘĆ (podglad1.png, podglad2.png, ...)
+           ========================================================= */
+        const MAX_GALLERY_CHECK = 20;
+        let galleryImages = [];
+        let currentSlide = 0;
+        let autoSlideTimer = null;
+        let galleryPaused = false;
+
+        function checkImageExists(src) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => resolve(src);
+                img.onerror = () => resolve(null);
+                img.src = src;
+            });
+        }
+
+        async function initGallery() {
+            // Szuka kolejno podglad1.png, podglad2.png, podglad3.png...
+            for (let i = 1; i <= MAX_GALLERY_CHECK; i++) {
+                const src = `podglad${i}.png`;
+                const found = await checkImageExists(src);
+                if (found) {
+                    galleryImages.push(found);
+                } else {
+                    break;
+                }
+            }
+
+            const counter = document.getElementById('gallery-counter');
+            const emptyEl = document.getElementById('gallery-empty');
+            const mainImg = document.getElementById('gallery-main-img');
+            const prevBtn = document.getElementById('gallery-prev');
+            const nextBtn = document.getElementById('gallery-next');
+            const dotsEl = document.getElementById('gallery-dots');
+            const thumbsWrap = document.getElementById('gallery-thumbs-wrap');
+            const thumbsEl = document.getElementById('gallery-thumbs');
+            const zoomBtn = document.getElementById('gallery-zoom-btn');
+
+            if (galleryImages.length === 0) {
+                counter.textContent = '0 zdjęć';
+                emptyEl.classList.remove('hidden');
+                return;
+            }
+
+            mainImg.classList.remove('hidden');
+            zoomBtn.classList.remove('hidden');
+
+            if (galleryImages.length > 1) {
+                prevBtn.classList.remove('hidden');
+                nextBtn.classList.remove('hidden');
+                dotsEl.classList.remove('hidden');
+                thumbsWrap.classList.remove('hidden');
+
+                dotsEl.innerHTML = '';
+                thumbsEl.innerHTML = '';
+
+                galleryImages.forEach((src, idx) => {
+                    // Kropka
+                    const dot = document.createElement('button');
+                    dot.className = 'gallery-dot' + (idx === 0 ? ' active' : '');
+                    dot.setAttribute('aria-label', `Zdjęcie ${idx + 1}`);
+                    dot.onclick = () => { playClick(); goToSlide(idx); };
+                    dotsEl.appendChild(dot);
+
+                    // Miniaturka
+                    const tbtn = document.createElement('button');
+                    tbtn.className = 'thumb-btn' + (idx === 0 ? ' active' : '');
+                    tbtn.innerHTML = `<img src="${src}" alt="Miniatura ${idx + 1}" class="w-full h-full object-cover">`;
+                    tbtn.onclick = () => { playClick(); goToSlide(idx); };
+                    thumbsEl.appendChild(tbtn);
+                });
+
+                startAutoSlide();
+            }
+
+            goToSlide(0, true);
+        }
+
+        function goToSlide(index, instant = false) {
+            if (galleryImages.length === 0) return;
+            currentSlide = ((index % galleryImages.length) + galleryImages.length) % galleryImages.length;
+
+            const mainImg = document.getElementById('gallery-main-img');
+            const counter = document.getElementById('gallery-counter');
+            const lbImg = document.getElementById('lightbox-img');
+            const lbCap = document.getElementById('lightbox-caption');
+
+            const applySrc = () => {
+                mainImg.src = galleryImages[currentSlide];
+                mainImg.style.opacity = '1';
+            };
+
+            if (instant) {
+                applySrc();
+            } else {
+                mainImg.style.opacity = '0.25';
+                setTimeout(applySrc, 120);
+            }
+
+            counter.textContent = `${currentSlide + 1} / ${galleryImages.length}`;
+
+            if (!document.getElementById('lightbox-modal').classList.contains('hidden')) {
+                lbImg.src = galleryImages[currentSlide];
+                lbCap.textContent = `${galleryImages[currentSlide]} (${currentSlide + 1} / ${galleryImages.length})`;
+            }
+
+            document.querySelectorAll('.gallery-dot').forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+            document.querySelectorAll('.thumb-btn').forEach((t, i) => t.classList.toggle('active', i === currentSlide));
+        }
+
+        function nextSlide(fromLightbox = false) {
+            playClick();
+            goToSlide(currentSlide + 1);
+            if (!fromLightbox) resetAutoSlide();
+        }
+
+        function prevSlide(fromLightbox = false) {
+            playClick();
+            goToSlide(currentSlide - 1);
+            if (!fromLightbox) resetAutoSlide();
+        }
+
+        function startAutoSlide() {
+            clearInterval(autoSlideTimer);
+            autoSlideTimer = setInterval(() => {
+                if (!galleryPaused && galleryImages.length > 1 && document.getElementById('lightbox-modal').classList.contains('hidden')) {
+                    goToSlide(currentSlide + 1);
+                }
+            }, 5000);
+        }
+
+        function resetAutoSlide() {
+            if (galleryImages.length > 1) startAutoSlide();
+        }
+
+        function openLightbox() {
+            if (galleryImages.length === 0) return;
+            playClick();
+            const modal = document.getElementById('lightbox-modal');
+            document.getElementById('lightbox-img').src = galleryImages[currentSlide];
+            document.getElementById('lightbox-caption').textContent = `${galleryImages[currentSlide]} (${currentSlide + 1} / ${galleryImages.length})`;
+            modal.classList.remove('hidden');
+        }
+
+        function closeLightbox(e) {
+            if (e && e.target !== document.getElementById('lightbox-modal')) return;
+            document.getElementById('lightbox-modal').classList.add('hidden');
+        }
+
+        document.getElementById('gallery-stage').addEventListener('mouseenter', () => { galleryPaused = true; });
+        document.getElementById('gallery-stage').addEventListener('mouseleave', () => { galleryPaused = false; });
+
+        window.addEventListener('keydown', (e) => {
+            const lbOpen = !document.getElementById('lightbox-modal').classList.contains('hidden');
+            if (e.code === 'Escape' && lbOpen) {
+                document.getElementById('lightbox-modal').classList.add('hidden');
+            } else if (e.code === 'ArrowRight' && galleryImages.length > 1 && lbOpen) {
+                nextSlide(true);
+            } else if (e.code === 'ArrowLeft' && galleryImages.length > 1 && lbOpen) {
+                prevSlide(true);
+            }
+        });
+
+        /* =========================================================
+           4. TOAST I KOPIOWANIE
+           ========================================================= */
         let toastTimer = null;
         function showToast(text) {
             const toast = document.getElementById('toast');
@@ -1044,18 +1180,20 @@
             copyText('KubolArchia.aternos.me', 'SKOPIOWANO IP!');
             const btn = document.getElementById('copy-ip-btn');
             const txt = document.getElementById('copy-ip-text');
-            btn.classList.remove('btn-purple');
+            btn.classList.remove('btn-xmas');
             btn.classList.add('btn-green');
             txt.textContent = 'SKOPIOWANO!';
             clearTimeout(copyBtnTimer);
             copyBtnTimer = setTimeout(() => {
                 btn.classList.remove('btn-green');
-                btn.classList.add('btn-purple');
+                btn.classList.add('btn-xmas');
                 txt.textContent = 'KOPIUJ IP';
             }, 2000);
         }
 
-        /* --- ZAKŁADKI REGULAMINU I MENU MOBILNE --- */
+        /* =========================================================
+           5. ZAKŁADKI REGULAMINU I MENU MOBILNE
+           ========================================================= */
         function switchRulesTab(tab) {
             playTab();
             const pDc = document.getElementById('panel-discord');
@@ -1087,7 +1225,9 @@
             document.getElementById('mobile-menu').classList.add('hidden');
         }
 
-        /* --- LOGO 3D TILT & EASTER EGG --- */
+        /* =========================================================
+           6. LOGO 3D TILT & EASTER EGG
+           ========================================================= */
         const heroLogoBox = document.getElementById('hero-logo-box');
         const clickBadge = document.getElementById('click-counter-badge');
         let logoClicks = 0;
@@ -1112,7 +1252,7 @@
             heroLogoBox.classList.remove('logo-squish');
             void heroLogoBox.offsetWidth;
             heroLogoBox.classList.add('logo-squish');
-            spawnBurst(e.clientX, e.clientY, 20);
+            spawnBurst(e.clientX, e.clientY, 22);
             if (logoClicks === 5) {
                 playFanfare();
                 triggerKubolMode();
@@ -1125,19 +1265,29 @@
             const banner = document.getElementById('kubol-banner');
             banner.classList.remove('-translate-y-12', 'opacity-0');
             banner.classList.add('translate-y-0', 'opacity-100');
-            startPixelRain(4000);
+            startConfettiRain(4000);
             setTimeout(() => {
                 banner.classList.add('-translate-y-12', 'opacity-0');
                 banner.classList.remove('translate-y-0', 'opacity-100');
             }, 3500);
         }
 
-        /* --- TŁO I FX CZĄSTECZKI --- */
+        /* =========================================================
+           7. PADAJĄCY ŚNIEG + EFEKTY FX
+           ========================================================= */
+        let snowEnabled = true;
         let fxParticles = [];
         let rainEndTime = 0;
 
+        function toggleSnow() {
+            snowEnabled = !snowEnabled;
+            playClick();
+            const lbl = document.getElementById('snow-label');
+            if (lbl) lbl.textContent = snowEnabled ? 'ŚNIEG: ON' : 'ŚNIEG: OFF';
+        }
+
         function spawnBurst(x, y, count) {
-            const palette = ['#a855f7', '#00e5ff', '#4ade80', '#facc15', '#ffffff'];
+            const palette = ['#ef4444', '#facc15', '#4ade80', '#00e5ff', '#ffffff', '#c084fc'];
             for (let i = 0; i < count; i++) {
                 const angle = Math.random() * Math.PI * 2;
                 const speed = 2 + Math.random() * 5.5;
@@ -1154,56 +1304,68 @@
             }
         }
 
-        function startPixelRain(durationMs) {
+        function startConfettiRain(durationMs) {
             rainEndTime = Date.now() + durationMs;
         }
 
         window.addEventListener('load', () => {
-            const bgCanvas = document.getElementById('bg-pixels');
-            const bgCtx = bgCanvas.getContext('2d');
+            initGallery();
+
+            const snowCanvas = document.getElementById('bg-snow');
+            const snowCtx = snowCanvas.getContext('2d');
             const fxCanvas = document.getElementById('fx-pixels');
             const fxCtx = fxCanvas.getContext('2d');
-            let w = 0, h = 0, bgDots = [];
+            let w = 0, h = 0, flakes = [];
 
             function resize() {
-                w = bgCanvas.width = fxCanvas.width = window.innerWidth;
-                h = bgCanvas.height = fxCanvas.height = window.innerHeight;
-                bgDots = [];
-                const count = Math.min(Math.floor((w * h) / 36000), 36);
-                const colors = ['rgba(168, 85, 247, 0.25)', 'rgba(0, 229, 255, 0.22)', 'rgba(255, 255, 255, 0.08)'];
+                w = snowCanvas.width = fxCanvas.width = window.innerWidth;
+                h = snowCanvas.height = fxCanvas.height = window.innerHeight;
+                flakes = [];
+                const count = Math.min(Math.floor((w * h) / 18000), 90);
                 for (let i = 0; i < count; i++) {
-                    bgDots.push({
+                    flakes.push({
                         x: Math.random() * w,
                         y: Math.random() * h,
-                        vy: -(0.18 + Math.random() * 0.35),
-                        r: 1.5 + Math.random() * 2,
-                        color: colors[Math.floor(Math.random() * colors.length)]
+                        r: 1.2 + Math.random() * 2.6,
+                        vy: 0.55 + Math.random() * 1.15,
+                        vx: (Math.random() - 0.5) * 0.45,
+                        wobble: Math.random() * Math.PI * 2,
+                        alpha: 0.35 + Math.random() * 0.55
                     });
                 }
             }
 
             function loop() {
-                bgCtx.clearRect(0, 0, w, h);
-                for (const d of bgDots) {
-                    d.y += d.vy;
-                    if (d.y + d.r < 0) {
-                        d.y = h + d.r;
-                        d.x = Math.random() * w;
+                snowCtx.clearRect(0, 0, w, h);
+                if (snowEnabled) {
+                    for (const f of flakes) {
+                        f.wobble += 0.015;
+                        f.y += f.vy;
+                        f.x += f.vx + Math.sin(f.wobble) * 0.35;
+                        if (f.y - f.r > h) {
+                            f.y = -f.r;
+                            f.x = Math.random() * w;
+                        }
+                        if (f.x > w + 5) f.x = -5;
+                        if (f.x < -5) f.x = w + 5;
+
+                        snowCtx.globalAlpha = f.alpha;
+                        snowCtx.fillStyle = '#e0f2fe';
+                        snowCtx.beginPath();
+                        snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                        snowCtx.fill();
                     }
-                    bgCtx.fillStyle = d.color;
-                    bgCtx.beginPath();
-                    bgCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-                    bgCtx.fill();
+                    snowCtx.globalAlpha = 1;
                 }
 
                 fxCtx.clearRect(0, 0, w, h);
                 if (Date.now() < rainEndTime) {
-                    const rainPalette = ['#a855f7', '#00e5ff', '#4ade80', '#facc15', '#f43f5e'];
+                    const rainPalette = ['#ef4444', '#facc15', '#4ade80', '#00e5ff', '#c084fc'];
                     for (let r = 0; r < 3; r++) {
                         fxParticles.push({
                             x: Math.random() * w,
                             y: -10,
-                            vx: (Math.random() - 0.5) * 1.2,
+                            vx: (Math.random() - 0.5) * 1.4,
                             vy: 3.5 + Math.random() * 4,
                             gravity: 0.05,
                             size: 6,
@@ -1238,486 +1400,6 @@
             resize();
             loop();
         });
-    </script>
-
-    <!-- SKRYPT 3D SPAWN VIEWER (Three.js + spawn.glb + kolizje + łapka + hotbar + shulkery) -->
-    <script type="module">
-        import * as THREE from 'three';
-        import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-
-        /* =============================================================
-           KONFIGURACJA SPAWNU (dopasowana dokładnie do Twojego spawn.glb)
-           Wymiary modelu: X[-0.5..41.5], Y[-0.5..22.0], Z[-0.5..42.5]
-           Podłoga główna: Y = 2.50, Sufit: Y = 19.50
-           ============================================================= */
-        const MODEL_PATH = 'spawn.glb';
-        const EYE_HEIGHT = 1.62;
-        const FLOOR_Y = 2.50;
-
-        // Punkt startowy WEWNĄTRZ spawnu (otwarta podłoga, nigdy na dachu)
-        const SPAWN_POS = new THREE.Vector3(20.5, FLOOR_Y + EYE_HEIGHT, 18.0);
-
-        // Twarde granice wnętrza spawnu — nie da się wyjść poza spawn ani na dach
-        const SPAWN_BOUNDS = {
-            minX: 1.2,
-            maxX: 39.8,
-            minZ: 1.2,
-            maxZ: 40.8,
-            minY: FLOOR_Y + EYE_HEIGHT,
-            maxY: 18.0
-        };
-
-        // Strefy shulkerów / skrzynek w modelu (NIE dodajemy nowych meshy — używamy modelu)
-        const SHULKER_ZONES = [
-            { name: 'Epicki Shulker',     color: '#a855f7', minX: 14, maxX: 21, minY: 2.4, maxY: 5.5, minZ: 9,  maxZ: 15 },
-            { name: 'Mityczny Shulker',   color: '#ef4444', minX: 14, maxX: 21, minY: 2.4, maxY: 5.5, minZ: 30, maxZ: 36 },
-            { name: 'Rzadki Shulker',     color: '#38bdf8', minX: 25, maxX: 31, minY: 2.4, maxY: 5.5, minZ: 10, maxZ: 17 },
-            { name: 'Zwykły Shulker',     color: '#4ade80', minX: 25, maxX: 31, minY: 2.4, maxY: 5.5, minZ: 28, maxZ: 35 },
-            { name: 'Legendarny Shulker', color: '#facc15', minX: 28, maxX: 35, minY: 2.4, maxY: 5.5, minZ: 19, maxZ: 26 }
-        ];
-
-        const btnLoad = document.getElementById('btn-load-spawn');
-        const overlayStart = document.getElementById('spawn-overlay-start');
-        const overlayLoading = document.getElementById('spawn-overlay-loading');
-        const loadingText = document.getElementById('spawn-loading-text');
-        const loadingBar = document.getElementById('spawn-loading-bar');
-        const loadingError = document.getElementById('spawn-loading-error');
-        const container = document.getElementById('spawn-viewer-container');
-        const canvasHost = document.getElementById('spawn-3d-canvas-host');
-        const hud = document.getElementById('spawn-hud');
-        const handWrap = document.getElementById('mc-hand-wrap');
-        const shulkerPrompt = document.getElementById('shulker-prompt');
-        const shulkerPromptName = document.getElementById('shulker-prompt-name');
-        const shulkerModal = document.getElementById('shulker-gui-modal');
-        const shulkerTitle = document.getElementById('shulker-gui-title');
-        const shulkerDot = document.getElementById('shulker-gui-dot');
-        const shulkerGrid = document.getElementById('shulker-slots-grid');
-        const btnCloseShulker = document.getElementById('btn-close-shulker');
-        const btnFullscreen = document.getElementById('btn-fullscreen-3d');
-        const hotbarEl = document.getElementById('mc-hotbar');
-
-        let initialized = false;
-        let activeSlot = 0;
-        let shulkerOpen = false;
-        let hoveredShulker = null;
-        let handSwingTime = 0;
-
-        // Zbuduj 9 slotów hotbaru
-        function buildHotbar() {
-            hotbarEl.innerHTML = '';
-            for (let i = 0; i < 9; i++) {
-                const slot = document.createElement('div');
-                slot.className = 'mc-slot' + (i === activeSlot ? ' active' : '');
-                slot.innerHTML = `<span class="mc-slot-num">${i + 1}</span>`;
-                slot.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    selectHotbarSlot(i);
-                });
-                hotbarEl.appendChild(slot);
-            }
-        }
-
-        function selectHotbarSlot(idx) {
-            activeSlot = ((idx % 9) + 9) % 9;
-            const slots = hotbarEl.querySelectorAll('.mc-slot');
-            slots.forEach((s, i) => s.classList.toggle('active', i === activeSlot));
-            if (window.playClick) window.playClick();
-        }
-
-        // Zbuduj 27 pustych slotów Shulker GUI
-        function buildShulkerSlots() {
-            shulkerGrid.innerHTML = '';
-            for (let i = 0; i < 27; i++) {
-                const cell = document.createElement('div');
-                cell.className = 'shulker-slot';
-                shulkerGrid.appendChild(cell);
-            }
-        }
-
-        function openShulkerGUI(shulker) {
-            shulkerOpen = true;
-            shulkerTitle.textContent = shulker.name;
-            shulkerDot.style.backgroundColor = shulker.color;
-            shulkerModal.classList.remove('hidden');
-            if (document.pointerLockElement) {
-                document.exitPointerLock();
-            }
-            if (window.playShulkerOpen) window.playShulkerOpen();
-        }
-
-        function closeShulkerGUI() {
-            shulkerOpen = false;
-            shulkerModal.classList.add('hidden');
-            if (window.playClick) window.playClick();
-        }
-
-        btnCloseShulker.addEventListener('click', (e) => {
-            e.stopPropagation();
-            closeShulkerGUI();
-        });
-
-        shulkerModal.addEventListener('click', (e) => {
-            if (e.target === shulkerModal) closeShulkerGUI();
-        });
-
-        btnLoad.addEventListener('click', () => {
-            if (window.playClick) window.playClick();
-            if (!initialized) {
-                startSpawn3D();
-            }
-        });
-
-        function detectShulkerAtPoint(pt) {
-            for (const z of SHULKER_ZONES) {
-                if (
-                    pt.x >= z.minX && pt.x <= z.maxX &&
-                    pt.y >= z.minY && pt.y <= z.maxY &&
-                    pt.z >= z.minZ && pt.z <= z.maxZ
-                ) {
-                    return z;
-                }
-            }
-            return null;
-        }
-
-        function startSpawn3D() {
-            initialized = true;
-            overlayStart.classList.add('hidden');
-            overlayLoading.classList.remove('hidden');
-            buildHotbar();
-            buildShulkerSlots();
-
-            const scene = new THREE.Scene();
-            scene.background = new THREE.Color(0x101622);
-            scene.fog = new THREE.Fog(0x101622, 22, 60);
-
-            const camera = new THREE.PerspectiveCamera(
-                72,
-                canvasHost.clientWidth / canvasHost.clientHeight,
-                0.1,
-                150
-            );
-            camera.position.copy(SPAWN_POS);
-
-            const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-            renderer.setSize(canvasHost.clientWidth, canvasHost.clientHeight);
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-            renderer.outputColorSpace = THREE.SRGBColorSpace;
-            canvasHost.appendChild(renderer.domElement);
-
-            // Oświetlenie dopasowane do wnętrza spawnu Minecraft
-            const hemiLight = new THREE.HemisphereLight(0xdbeafe, 0x3b2f4a, 1.35);
-            hemiLight.position.set(20, 25, 20);
-            scene.add(hemiLight);
-
-            const dirLight = new THREE.DirectionalLight(0xffffff, 1.0);
-            dirLight.position.set(30, 35, 25);
-            scene.add(dirLight);
-
-            const ambient = new THREE.AmbientLight(0xffffff, 0.55);
-            scene.add(ambient);
-
-            const collidableMeshes = [];
-
-            const loader = new GLTFLoader();
-            loader.load(
-                MODEL_PATH,
-                (gltf) => {
-                    const model = gltf.scene;
-                    model.traverse((child) => {
-                        if (child.isMesh) {
-                            collidableMeshes.push(child);
-                            if (child.material && child.material.map) {
-                                child.material.map.magFilter = THREE.NearestFilter;
-                                child.material.map.minFilter = THREE.NearestMipmapLinearFilter;
-                            }
-                        }
-                    });
-                    scene.add(model);
-
-                    // Ustaw pozycję startową bezpiecznie wewnątrz spawnu na podłodze
-                    camera.position.copy(SPAWN_POS);
-                    overlayLoading.classList.add('hidden');
-                    hud.classList.remove('hidden');
-                },
-                (xhr) => {
-                    if (xhr.total > 0) {
-                        const pct = Math.min(100, Math.round((xhr.loaded / xhr.total) * 100));
-                        loadingBar.style.width = pct + '%';
-                        loadingText.textContent = `Ładowanie spawnu 3D... ${pct}%`;
-                    }
-                },
-                (err) => {
-                    console.error('Błąd ładowania spawn.glb:', err);
-                    loadingText.textContent = 'Nie udało się załadować spawn.glb';
-                    loadingError.textContent = 'Upewnij się, że plik spawn.glb znajduje się w tym samym folderze co index.html (na GitHub Pages).';
-                    loadingError.classList.remove('hidden');
-                }
-            );
-
-            // Sterowanie kamerą (Pointer Lock + fallback przeciąganiem myszy)
-            let yaw = Math.PI; // Patrzymy w stronę środka spawnu
-            let pitch = 0;
-            let isDragging = false;
-            let lastMouseX = 0;
-            let lastMouseY = 0;
-            const euler = new THREE.Euler(0, 0, 0, 'YXZ');
-
-            const keys = {};
-            let velocityY = 0;
-            let isOnGround = true;
-            let bobPhase = 0;
-            let bobAmount = 0;
-
-            const raycaster = new THREE.Raycaster();
-            const centerNDC = new THREE.Vector2(0, 0);
-
-            function applyCameraRotation() {
-                pitch = Math.max(-Math.PI / 2 + 0.08, Math.min(Math.PI / 2 - 0.08, pitch));
-                euler.set(pitch, yaw, 0, 'YXZ');
-                camera.quaternion.setFromEuler(euler);
-            }
-            applyCameraRotation();
-
-            // Kliknięcie w płótno -> Pointer Lock lub interakcja z shulkerem
-            renderer.domElement.addEventListener('mousedown', (e) => {
-                if (shulkerOpen) return;
-                handSwingTime = 1.0;
-
-                // PPM (button 2) otwiera shulker jeśli na niego patrzymy
-                if (e.button === 2) {
-                    if (hoveredShulker) {
-                        openShulkerGUI(hoveredShulker);
-                    }
-                    return;
-                }
-
-                if (document.pointerLockElement !== renderer.domElement) {
-                    if (renderer.domElement.requestPointerLock) {
-                        renderer.domElement.requestPointerLock();
-                    }
-                    isDragging = true;
-                    lastMouseX = e.clientX;
-                    lastMouseY = e.clientY;
-                } else if (hoveredShulker) {
-                    // LPM w trybie pointer lock też może otworzyć shulkera dla wygody
-                    openShulkerGUI(hoveredShulker);
-                }
-            });
-
-            renderer.domElement.addEventListener('contextmenu', (e) => {
-                e.preventDefault();
-            });
-
-            window.addEventListener('mouseup', () => {
-                isDragging = false;
-            });
-
-            window.addEventListener('mousemove', (e) => {
-                if (shulkerOpen) return;
-                if (document.pointerLockElement === renderer.domElement) {
-                    yaw -= e.movementX * 0.0022;
-                    pitch -= e.movementY * 0.0022;
-                    applyCameraRotation();
-                } else if (isDragging) {
-                    const dx = e.clientX - lastMouseX;
-                    const dy = e.clientY - lastMouseY;
-                    lastMouseX = e.clientX;
-                    lastMouseY = e.clientY;
-                    yaw -= dx * 0.004;
-                    pitch -= dy * 0.004;
-                    applyCameraRotation();
-                }
-            });
-
-            window.addEventListener('keydown', (e) => {
-                const code = e.code;
-                if (code === 'Escape' && shulkerOpen) {
-                    closeShulkerGUI();
-                    return;
-                }
-                if (code === 'KeyE') {
-                    if (shulkerOpen) {
-                        closeShulkerGUI();
-                    } else if (hoveredShulker) {
-                        openShulkerGUI(hoveredShulker);
-                    }
-                    return;
-                }
-                if (code.startsWith('Digit') && !shulkerOpen) {
-                    const num = parseInt(code.replace('Digit', ''), 10);
-                    if (num >= 1 && num <= 9) selectHotbarSlot(num - 1);
-                }
-                if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(code) && document.pointerLockElement === renderer.domElement) {
-                    e.preventDefault();
-                }
-                keys[code] = true;
-            });
-
-            window.addEventListener('keyup', (e) => {
-                keys[e.code] = false;
-            });
-
-            renderer.domElement.addEventListener('wheel', (e) => {
-                if (document.pointerLockElement === renderer.domElement && !shulkerOpen) {
-                    e.preventDefault();
-                    selectHotbarSlot(activeSlot + (e.deltaY > 0 ? 1 : -1));
-                }
-            }, { passive: false });
-
-            // Fullscreen
-            btnFullscreen.addEventListener('click', (e) => {
-                e.stopPropagation();
-                if (!document.fullscreenElement) {
-                    container.requestFullscreen?.();
-                } else {
-                    document.exitFullscreen?.();
-                }
-            });
-
-            function handleResize() {
-                const w = canvasHost.clientWidth;
-                const h = canvasHost.clientHeight;
-                if (w > 0 && h > 0) {
-                    camera.aspect = w / h;
-                    camera.updateProjectionMatrix();
-                    renderer.setSize(w, h);
-                }
-            }
-            window.addEventListener('resize', handleResize);
-            document.addEventListener('fullscreenchange', () => setTimeout(handleResize, 60));
-
-            // Funkcja sprawdzająca kolizję poziomą (ściany i słupy w modelu)
-            const moveRay = new THREE.Raycaster();
-            function isBlocked(pos, dir, dist) {
-                if (collidableMeshes.length === 0) return false;
-                // Sprawdzamy na wysokości bioder i oczu
-                const heights = [pos.y - 1.1, pos.y - 0.35];
-                for (const hy of heights) {
-                    moveRay.set(new THREE.Vector3(pos.x, hy, pos.z), dir);
-                    moveRay.far = dist;
-                    const hits = moveRay.intersectObjects(collidableMeshes, false);
-                    if (hits.length > 0) return true;
-                }
-                return false;
-            }
-
-            // Główna pętla 3D
-            const clock = new THREE.Clock();
-            const forward = new THREE.Vector3();
-            const right = new THREE.Vector3();
-            const moveVec = new THREE.Vector3();
-
-            function animate() {
-                requestAnimationFrame(animate);
-                const dt = Math.min(clock.getDelta(), 0.05);
-
-                let moving = false;
-
-                if (!shulkerOpen && collidableMeshes.length > 0) {
-                    forward.set(-Math.sin(yaw), 0, -Math.cos(yaw)).normalize();
-                    right.set(Math.cos(yaw), 0, -Math.sin(yaw)).normalize();
-                    moveVec.set(0, 0, 0);
-
-                    if (keys['KeyW'] || keys['ArrowUp']) moveVec.add(forward);
-                    if (keys['KeyS'] || keys['ArrowDown']) moveVec.sub(forward);
-                    if (keys['KeyD'] || keys['ArrowRight']) moveVec.add(right);
-                    if (keys['KeyA'] || keys['ArrowLeft']) moveVec.sub(right);
-
-                    const speed = (keys['ShiftLeft'] || keys['ShiftRight']) ? 7.2 : 4.6;
-
-                    if (moveVec.lengthSq() > 0.001) {
-                        moving = true;
-                        moveVec.normalize();
-                        const stepX = moveVec.x * speed * dt;
-                        const stepZ = moveVec.z * speed * dt;
-
-                        // Ruch X z kolizją
-                        if (Math.abs(stepX) > 0.0001) {
-                            const dirX = new THREE.Vector3(Math.sign(stepX), 0, 0);
-                            if (!isBlocked(camera.position, dirX, Math.abs(stepX) + 0.42)) {
-                                camera.position.x += stepX;
-                            }
-                        }
-                        // Ruch Z z kolizją
-                        if (Math.abs(stepZ) > 0.0001) {
-                            const dirZ = new THREE.Vector3(0, 0, Math.sign(stepZ));
-                            if (!isBlocked(camera.position, dirZ, Math.abs(stepZ) + 0.42)) {
-                                camera.position.z += stepZ;
-                            }
-                        }
-                    }
-
-                    // Skok i grawitacja
-                    if (keys['Space'] && isOnGround) {
-                        velocityY = 6.2;
-                        isOnGround = false;
-                    }
-                    velocityY -= 18.0 * dt;
-                    camera.position.y += velocityY * dt;
-
-                    // Wykrywanie podłogi pod graczem (zawsze minimum FLOOR_Y)
-                    let targetFloorY = FLOOR_Y;
-                    moveRay.set(new THREE.Vector3(camera.position.x, camera.position.y - 0.5, camera.position.z), new THREE.Vector3(0, -1, 0));
-                    moveRay.far = 3.0;
-                    const downHits = moveRay.intersectObjects(collidableMeshes, false);
-                    if (downHits.length > 0) {
-                        const hitY = downHits[0].point.y;
-                        // Pozwalamy wejść na schodki / stopnie (max +1.1 bloku nad podłogę), ale nigdy na dach
-                        if (hitY >= FLOOR_Y - 0.2 && hitY <= 12.0) {
-                            targetFloorY = hitY;
-                        }
-                    }
-
-                    if (camera.position.y <= targetFloorY + EYE_HEIGHT) {
-                        camera.position.y = targetFloorY + EYE_HEIGHT;
-                        velocityY = 0;
-                        isOnGround = true;
-                    }
-
-                    // Twarda blokada wyjścia poza spawn i sufit
-                    camera.position.x = Math.max(SPAWN_BOUNDS.minX, Math.min(SPAWN_BOUNDS.maxX, camera.position.x));
-                    camera.position.z = Math.max(SPAWN_BOUNDS.minZ, Math.min(SPAWN_BOUNDS.maxZ, camera.position.z));
-                    camera.position.y = Math.max(SPAWN_BOUNDS.minY, Math.min(SPAWN_BOUNDS.maxY, camera.position.y));
-
-                    // Raycast ze środka ekranu do wykrywania Shulkerów w modelu
-                    raycaster.setFromCamera(centerNDC, camera);
-                    raycaster.far = 5.5;
-                    const hits = raycaster.intersectObjects(collidableMeshes, false);
-                    let found = null;
-                    if (hits.length > 0) {
-                        found = detectShulkerAtPoint(hits[0].point);
-                    }
-                    hoveredShulker = found;
-                    if (hoveredShulker) {
-                        shulkerPromptName.textContent = hoveredShulker.name;
-                        shulkerPrompt.classList.remove('hidden');
-                    } else {
-                        shulkerPrompt.classList.add('hidden');
-                    }
-                }
-
-                // Bobbing łapki (hand.png) + animacja kliknięcia
-                const targetBob = (moving && isOnGround && !shulkerOpen) ? 1.0 : 0.0;
-                bobAmount += (targetBob - bobAmount) * Math.min(1, dt * 10);
-                bobPhase += dt * (moving ? 9.5 : 2.0);
-
-                if (handSwingTime > 0) {
-                    handSwingTime = Math.max(0, handSwingTime - dt * 4.5);
-                }
-
-                const bobX = Math.cos(bobPhase) * 14 * bobAmount;
-                const bobY = Math.abs(Math.sin(bobPhase)) * 16 * bobAmount + Math.sin(bobPhase * 0.6) * 3 * (1 - bobAmount);
-                const swingRot = Math.sin(handSwingTime * Math.PI) * -22;
-                const swingY = Math.sin(handSwingTime * Math.PI) * 18;
-
-                handWrap.style.transform = `translate3d(${bobX.toFixed(1)}px, ${(bobY + swingY).toFixed(1)}px, 0) rotate(${swingRot.toFixed(1)}deg)`;
-
-                renderer.render(scene, camera);
-            }
-
-            animate();
-        }
     </script>
 </body>
 </html>
